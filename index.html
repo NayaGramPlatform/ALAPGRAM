@@ -28,7 +28,7 @@
       --text-muted: #CBD9EC;
       --brand-accent: #38BDF8;
       --countdown-color: #38BDF8;
-      --countdown-soon: #FBBF24;
+      --countdown-soon: #A78BFA;
       --title-color: #38BDF8;
       --accent: #0EA5E9;
       --accent-strong: #2563EB;
@@ -40,8 +40,8 @@
       --copied-text: #FFFFFF;
       --safe: #22C55E;
       --safe-bg: rgba(34, 197, 94, 0.14);
-      --warn: #FBBF24;
-      --warn-bg: rgba(251, 191, 36, 0.14);
+      --warn: #A78BFA;
+      --warn-bg: rgba(167, 139, 250, 0.16);
       --danger: #F87171;
       --danger-bg: rgba(248, 113, 113, 0.16);
       --theme-btn-bg: #16243D;
@@ -73,7 +73,7 @@
       --text-muted: #2C4666;
       --brand-accent: #0284C7;
       --countdown-color: #0369A1;
-      --countdown-soon: #B45309;
+      --countdown-soon: #6D28D9;
       --title-color: #0369A1;
       --accent: #0284C7;
       --accent-strong: #1D4ED8;
@@ -85,8 +85,8 @@
       --copied-text: #FFFFFF;
       --safe: #15803D;
       --safe-bg: rgba(21, 128, 61, 0.12);
-      --warn: #B45309;
-      --warn-bg: rgba(180, 83, 9, 0.12);
+      --warn: #6D28D9;
+      --warn-bg: rgba(109, 40, 217, 0.12);
       --danger: #B91C1C;
       --danger-bg: rgba(185, 28, 28, 0.12);
       --theme-btn-bg: #E4EEF9;
@@ -878,6 +878,298 @@
     .risk-text-watch { color: var(--warn); font-weight: 800; }
     .risk-text-alert { color: var(--danger); font-weight: 800; }
 
+    .risk-text-nayagram { color: var(--brand-accent); font-weight: 800; }
+
+    /* Compact Dashboard Launcher Panel (Keeps Main Page Short — No Scrolling Needed) */
+    .dash-launcher {
+      margin-top: 18px;
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--panel-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dash-launcher-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .dash-summary-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .dash-ng-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      flex-wrap: wrap;
+    }
+
+    .dash-ng-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      flex-shrink: 0;
+    }
+
+    .dash-ng-dot.logged-in {
+      background: var(--safe);
+      box-shadow: 0 0 0 4px var(--safe-bg);
+    }
+
+    .dash-ng-dot.logged-out {
+      background: var(--warn);
+      box-shadow: 0 0 0 4px var(--warn-bg);
+    }
+
+    .dash-quick-meta {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .open-dash-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 52px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1.5px solid var(--accent-hover);
+      background: linear-gradient(135deg, #0284C7 0%, #2563EB 55%, #4F46E5 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.55);
+      transition: transform 140ms ease, filter 160ms ease, box-shadow 160ms ease;
+    }
+
+    .open-dash-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.65);
+    }
+
+    .open-dash-btn:active {
+      transform: scale(0.985);
+    }
+
+    .open-dash-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .open-dash-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0.96;
+      flex-shrink: 0;
+    }
+
+    /* Full Security Dashboard Modal Overlay */
+    .dash-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(5, 10, 20, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .dash-modal-backdrop.open {
+      display: flex;
+      animation: dashFadeIn 160ms ease-out;
+    }
+
+    @keyframes dashFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .dash-modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: dashSlideUp 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes dashSlideUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .dash-modal-body {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      flex: 1 1 auto;
+    }
+
+    .dash-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .dash-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+
+    .dash-icon-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--brand-accent);
+    }
+
+    .dash-icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .dash-close-btn {
+      width: 38px;
+      padding: 0;
+      color: var(--text);
+    }
+
+    /* Dedicated NayaGram App Login Card Inside Dashboard */
+    .ng-app-login-card {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px 18px;
+    }
+
+    .ng-app-login-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+
+    .ng-app-login-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ng-app-login-detail {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .ng-app-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1.5px solid transparent;
+    }
+
+    .ng-app-status-badge.logged-in {
+      background: var(--safe-bg);
+      color: var(--safe);
+      border-color: var(--safe);
+    }
+
+    .ng-app-status-badge.logged-out {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 600px) {
+      .dash-modal-backdrop {
+        padding: 10px;
+        align-items: flex-end;
+      }
+      .dash-modal {
+        max-height: 92vh;
+        border-radius: 18px;
+      }
+      .dash-launcher {
+        padding: 14px 16px;
+      }
+      .open-dash-btn {
+        font-size: 14.5px;
+        padding: 12px 15px;
+      }
+      .ng-app-login-card {
+        padding: 14px 16px;
+      }
+    }
+
+
     .sec-empty {
       padding: 26px 22px;
       font-size: 14.5px;
@@ -1200,46 +1492,37 @@
         </div>
       </section>
 
-      <!-- OTP & Login Security Monitor -->
-      <section class="panel" aria-label="OTP Security Monitor">
-        <div class="sec-header">
-          <div class="sec-title-group">
-            <h2 id="secTitle" class="sec-title">Test Account Security Monitor</h2>
-            <p id="secSubtitle" class="sec-sub">
-              Tracks OTP attempt count, country, device &amp; active logins to guard against unauthorized access
-            </p>
+      <!-- Compact Security & NayaGram App Status + Open Dashboard Button (No Scrolling Needed) -->
+      <section class="dash-launcher" aria-label="Security Dashboard Launcher">
+        <div class="dash-launcher-top">
+          <div class="dash-summary-group">
+            <div class="dash-ng-row">
+              <span id="quickNgDot" class="dash-ng-dot logged-out" aria-hidden="true"></span>
+              <span id="quickNgStatus">Checking NayaGram App login status...</span>
+            </div>
+            <div id="quickSecSummary" class="dash-quick-meta">
+              Loading live security summary...
+            </div>
           </div>
-          <div id="secStatusBadge" class="sec-status-text safe">Safe · Normal</div>
+          <div id="quickStatusBadge" class="sec-status-text safe">Safe · Normal</div>
         </div>
 
-        <div class="sec-metrics">
-          <div class="sec-metric">
-            <span id="metricAttemptsLabel" class="sec-metric-label">OTP Attempts (15m / 24h)</span>
-            <span id="metricAttemptsVal" class="sec-metric-value">0 / 0</span>
-            <span id="metricAttemptsHint" class="sec-metric-hint">No suspicious burst</span>
-          </div>
-          <div class="sec-metric">
-            <span id="metricDevicesLabel" class="sec-metric-label">Active Devices</span>
-            <span id="metricDevicesVal" class="sec-metric-value">0</span>
-            <span id="metricDevicesHint" class="sec-metric-hint">Telegram active sessions</span>
-          </div>
-          <div class="sec-metric">
-            <span id="metricCountriesLabel" class="sec-metric-label">Countries Detected</span>
-            <span id="metricCountriesVal" class="sec-metric-value">0</span>
-            <span id="metricCountriesHint" class="sec-metric-hint">—</span>
-          </div>
-        </div>
-
-        <div class="sec-tabs-bar">
-          <div class="sec-tabs" role="tablist" aria-label="Security monitor views">
-            <button id="tabEvents" class="sec-tab-btn active" type="button" role="tab" aria-selected="true">OTP &amp; Login Log</button>
-            <button id="tabSessions" class="sec-tab-btn" type="button" role="tab" aria-selected="false">Active Devices</button>
-            <button id="tabPortal" class="sec-tab-btn" type="button" role="tab" aria-selected="false">Portal Checks</button>
-          </div>
-          <span id="secPrivacyNote" class="sec-note">IPs masked for privacy · BST &amp; UTC</span>
-        </div>
-
-        <div id="secTableContainer" class="sec-table-wrap"></div>
+        <button id="openDashBtn" class="open-dash-btn" type="button" aria-haspopup="dialog" aria-controls="secModal">
+          <span class="open-dash-left">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            <span id="openDashLabel">Open Security Dashboard</span>
+          </span>
+          <span class="open-dash-right">
+            <span id="openDashBadge">0 devices</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </span>
+        </button>
       </section>
 
       <!-- Official NayaGram App Download Card -->
@@ -1283,6 +1566,76 @@
         &copy; 2026 NayaGram &middot; Unofficial Telegram client, not affiliated with Telegram FZ-LLC.
       </p>
     </footer>
+  </div>
+
+  <!-- Full Security Dashboard Modal Overlay -->
+  <div id="secModalBackdrop" class="dash-modal-backdrop" role="presentation" aria-hidden="true">
+    <div id="secModal" class="dash-modal" role="dialog" aria-modal="true" aria-labelledby="secTitle">
+      <div class="sec-header">
+        <div class="sec-title-group">
+          <h2 id="secTitle" class="sec-title">Test Account Security Dashboard</h2>
+          <p id="secSubtitle" class="sec-sub">
+            Tracks NayaGram App login, OTP attempts, country &amp; active devices in real time
+          </p>
+        </div>
+        <div class="dash-header-actions">
+          <div id="secStatusBadge" class="sec-status-text safe">Safe · Normal</div>
+          <button id="dashRefreshBtn" class="dash-icon-btn" type="button" title="Refresh">
+            <svg id="dashRefreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
+            <span id="dashRefreshLabel">Refresh</span>
+          </button>
+          <button id="closeDashBtn" class="dash-icon-btn dash-close-btn" type="button" aria-label="Close dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="dash-modal-body">
+        <!-- Dedicated NayaGram App Login Detector Card -->
+        <div class="ng-app-login-card" aria-label="NayaGram App Login Status">
+          <div class="ng-app-login-main">
+            <div id="ngAppCardTitle" class="ng-app-login-title">NayaGram App Login Status</div>
+            <div id="ngAppCardDetail" class="ng-app-login-detail">Checking active NayaGram App sessions...</div>
+          </div>
+          <div id="ngAppStatusBadge" class="ng-app-status-badge logged-out">Not Logged In</div>
+        </div>
+
+        <div class="sec-metrics">
+          <div class="sec-metric">
+            <span id="metricAttemptsLabel" class="sec-metric-label">OTP Attempts (15m / 24h)</span>
+            <span id="metricAttemptsVal" class="sec-metric-value">0 / 0</span>
+            <span id="metricAttemptsHint" class="sec-metric-hint">No suspicious burst</span>
+          </div>
+          <div class="sec-metric">
+            <span id="metricDevicesLabel" class="sec-metric-label">Active Devices</span>
+            <span id="metricDevicesVal" class="sec-metric-value">0</span>
+            <span id="metricDevicesHint" class="sec-metric-hint">Telegram active sessions</span>
+          </div>
+          <div class="sec-metric">
+            <span id="metricCountriesLabel" class="sec-metric-label">Countries Detected</span>
+            <span id="metricCountriesVal" class="sec-metric-value">0</span>
+            <span id="metricCountriesHint" class="sec-metric-hint">—</span>
+          </div>
+        </div>
+
+        <div class="sec-tabs-bar">
+          <div class="sec-tabs" role="tablist" aria-label="Security monitor views">
+            <button id="tabEvents" class="sec-tab-btn active" type="button" role="tab" aria-selected="true">OTP &amp; Login Log</button>
+            <button id="tabSessions" class="sec-tab-btn" type="button" role="tab" aria-selected="false">Active Devices</button>
+            <button id="tabPortal" class="sec-tab-btn" type="button" role="tab" aria-selected="false">Portal Checks</button>
+          </div>
+          <span id="secPrivacyNote" class="sec-note">IPs masked for privacy · BST &amp; UTC</span>
+        </div>
+
+        <div id="secTableContainer" class="sec-table-wrap"></div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1391,7 +1744,7 @@
           recentHistory: "Previous codes",
           emptyPrimary: "No codes yet. Request a login code in NayaGram and it will appear here automatically.",
           offlineNotice: "Connection lost. Retrying automatically every 25 s.",
-          secTitle: "Test Account Security Monitor",
+          secTitle: "Test Account Security Dashboard",
           secSubtitle: "Live country, device & attempt counter to detect unauthorized or unknown OTP requests",
           statusSafe: "Safe · Normal Activity",
           statusWatch: "Elevated · Active Login Check",
@@ -1423,7 +1776,20 @@
           riskWatch: "Watch",
           riskAlert: "Suspicious",
           currentSyncTag: "Sync Server (Active)",
-          externalLoginTag: "External Login",
+          nayagramLoginTag: "NayaGram App",
+          telegramLoginTag: "Telegram Official",
+          externalLoginTag: "Other App Login",
+          openDashLabel: "Open Security Dashboard",
+          dashRefreshLabel: "Refresh",
+          openDashBadge: (d) => `${d} devices`,
+          ngAppCardTitle: "NayaGram App Login Status",
+          ngAppLoggedInBadge: (n) => n > 1 ? `Logged In (${n} devices)` : "Logged In (NayaGram App)",
+          ngAppLoggedOutBadge: "Not Logged In",
+          ngAppQuickIn: (n) => n > 1 ? `NayaGram App: Logged In (${n} devices)` : "NayaGram App: Logged In",
+          ngAppQuickOut: "NayaGram App: Not Logged In right now",
+          ngAppDetailIn: (dev, country, timeBst) => `Active on ${dev} · ${country} · Last active ${timeBst}`,
+          ngAppDetailOut: "No active login detected inside the NayaGram App right now.",
+          quickSecLine: (dev, att24, countries) => `${dev} active devices · ${att24} OTP attempt(s) in 24h · ${countries} country/region`,
           emptyEvents: "No OTP requests or login alerts recorded in the last 24 hours.",
           emptySessions: "Active device list will appear automatically once the live sync daemon updates.",
           emptyPortal: "Live portal visitor telemetry appears when connected to the live Render sync server.",
@@ -1461,7 +1827,7 @@
           recentHistory: "আগের কোডসমূহ",
           emptyPrimary: "এখনও কোনো কোড আসেনি। NayaGram অ্যাপে কোড পাঠালে এখানে স্বয়ংক্রিয়ভাবে দেখাবে।",
           offlineNotice: "সংযোগ বিচ্ছিন্ন হয়েছে। প্রতি ২৫ সেকেন্ডে পুনরায় চেষ্টা করা হচ্ছে।",
-          secTitle: "টেস্ট অ্যাকাউন্ট সিকিউরিটি মনিটর",
+          secTitle: "টেস্ট অ্যাকাউন্ট সিকিউরিটি ড্যাশবোর্ড",
           secSubtitle: "কে কোন দেশ ও ডিভাইস থেকে কতবার OTP পাঠাচ্ছে বা চেষ্টা করছে তার লাইভ নিরাপত্তা লগ",
           statusSafe: "নিরাপদ · স্বাভাবিক অবস্থা",
           statusWatch: "নজরদারি · অ্যাক্টিভ লগইন",
@@ -1493,7 +1859,20 @@
           riskWatch: "নজরদারি",
           riskAlert: "সন্দেহজনক",
           currentSyncTag: "সিঙ্ক সার্ভার (নিজস্ব)",
-          externalLoginTag: "বাহিরের লগইন",
+          nayagramLoginTag: "NayaGram অ্যাপ",
+          telegramLoginTag: "অফিশিয়াল টেলিগ্রাম",
+          externalLoginTag: "অন্য অ্যাপ লগইন",
+          openDashLabel: "সিকিউরিটি ড্যাশবোর্ড খুলুন",
+          dashRefreshLabel: "রিফ্রেশ",
+          openDashBadge: (d) => `${d}টি ডিভাইস`,
+          ngAppCardTitle: "NayaGram অ্যাপে লগইন তথ্য",
+          ngAppLoggedInBadge: (n) => n > 1 ? `লগইন আছে (${n}টি ডিভাইস)` : "NayaGram অ্যাপে লগইন আছে",
+          ngAppLoggedOutBadge: "লগইন নেই",
+          ngAppQuickIn: (n) => n > 1 ? `NayaGram অ্যাপ: লগইন রয়েছে (${n}টি ডিভাইস)` : "NayaGram অ্যাপ: লগইন রয়েছে",
+          ngAppQuickOut: "NayaGram অ্যাপ: বর্তমানে লগইন নেই",
+          ngAppDetailIn: (dev, country, timeBst) => `সচল ডিভাইস: ${dev} · ${country} · সর্বশেষ সক্রিয় ${timeBst}`,
+          ngAppDetailOut: "বর্তমানে NayaGram অ্যাপের মধ্যে কোনো সচল লগইন পাওয়া যায়নি।",
+          quickSecLine: (dev, att24, countries) => `${dev}টি অ্যাক্টিভ ডিভাইস · ২৪ ঘণ্টায় ${att24} বার OTP চেষ্টা · ${countries}টি দেশ/অঞ্চল`,
           emptyEvents: "গত ২৪ ঘণ্টায় কোনো OTP অনুরোধ বা লগইন সতর্কতা পাওয়া যায়নি।",
           emptySessions: "লাইভ সিঙ্ক সার্ভার আপডেট হলেই অ্যাক্টিভ ডিভাইসের তালিকা দেখাবে।",
           emptyPortal: "লাইভ সার্ভারের মাধ্যমে কেউ পোর্টাল চেক করলে তার দেশ, ডিভাইস ও চেষ্টার সংখ্যা এখানে দেখাবে।",
@@ -1608,6 +1987,9 @@
         $("pageTitle").textContent = t.title;
         $("pageSubtitle").textContent = t.subtitle;
         $("refreshBtnLabel").textContent = t.refresh;
+        $("openDashLabel").textContent = t.openDashLabel;
+        $("dashRefreshLabel").textContent = t.dashRefreshLabel;
+        $("ngAppCardTitle").textContent = t.ngAppCardTitle;
         $("secTitle").textContent = t.secTitle;
         $("secSubtitle").textContent = t.secSubtitle;
         $("metricAttemptsLabel").textContent = t.metricAttemptsLabel;
@@ -1917,6 +2299,29 @@
         return td;
       }
 
+      function resolveNayaGramAppStatus(sec) {
+        const direct = sec && sec.nayagram_app;
+        if (direct && typeof direct.logged_in === "boolean") {
+          return {
+            loggedIn: direct.logged_in,
+            count: Number(direct.session_count || (direct.devices ? direct.devices.length : 0)),
+            devices: Array.isArray(direct.devices) ? direct.devices : []
+          };
+        }
+        const sessList = Array.isArray(sec && sec.active_sessions) ? sec.active_sessions : [];
+        const ngSess = sessList.filter((s) => {
+          if (s.current) return false;
+          if (s.is_nayagram_app || s.client_type === "nayagram_app") return true;
+          const appLow = String(s.app || "").toLowerCase();
+          return appLow.includes("nayagram") || appLow.includes("alapgram") || appLow.includes("fenixuz");
+        });
+        return {
+          loggedIn: ngSess.length > 0,
+          count: ngSess.length,
+          devices: ngSess
+        };
+      }
+
       function renderSecurityMonitor() {
         const t = I18N[state.lang];
         const sec = state.security || {
@@ -1960,6 +2365,40 @@
         $("metricCountriesHint").textContent = countries.length > 0
           ? countries.map((c) => `${getCountryFlag(c)} ${c}`).join(" · ")
           : t.hintNoCountry;
+
+        // 2b. NayaGram App login status & compact Dashboard Launcher summary
+        const ngInfo = resolveNayaGramAppStatus(sec);
+        const quickStatus = $("quickStatusBadge");
+        quickStatus.className = $("secStatusBadge").className;
+        quickStatus.textContent = $("secStatusBadge").textContent;
+
+        const quickDot = $("quickNgDot");
+        quickDot.classList.toggle("logged-in", ngInfo.loggedIn);
+        quickDot.classList.toggle("logged-out", !ngInfo.loggedIn);
+
+        const ngBadge = $("ngAppStatusBadge");
+        ngBadge.classList.toggle("logged-in", ngInfo.loggedIn);
+        ngBadge.classList.toggle("logged-out", !ngInfo.loggedIn);
+
+        if (ngInfo.loggedIn) {
+          const primaryDev = ngInfo.devices[0] || {};
+          const devName = [primaryDev.device || "Android", primaryDev.os || ""].filter(Boolean).join(" · ");
+          const devCountry = primaryDev.country || "Unknown";
+          const flag = getCountryFlag(devCountry);
+          const lastAt = primaryDev.last_active || primaryDev.created_at;
+          const timeBst = lastAt ? formatBangladeshTime(lastAt, true) : "—";
+
+          $("quickNgStatus").textContent = t.ngAppQuickIn(ngInfo.count);
+          ngBadge.textContent = t.ngAppLoggedInBadge(ngInfo.count);
+          $("ngAppCardDetail").textContent = t.ngAppDetailIn(devName, `${flag} ${devCountry}`, timeBst);
+        } else {
+          $("quickNgStatus").textContent = t.ngAppQuickOut;
+          ngBadge.textContent = t.ngAppLoggedOutBadge;
+          $("ngAppCardDetail").textContent = t.ngAppDetailOut;
+        }
+
+        $("quickSecSummary").textContent = t.quickSecLine(devCount, a24, countries.length);
+        $("openDashBadge").textContent = t.openDashBadge(devCount);
 
         // 3. Tab state
         ["events", "sessions", "portal"].forEach((tabId) => {
@@ -2080,11 +2519,25 @@
 
             const statusTd = document.createElement("td");
             const st = document.createElement("span");
+            const appLow = String(s.app || "").toLowerCase();
+            const isNg = !s.current && (
+              s.is_nayagram_app || s.client_type === "nayagram_app" ||
+              appLow.includes("nayagram") || appLow.includes("alapgram") || appLow.includes("fenixuz")
+            );
+            const isTg = !s.current && !isNg && (
+              s.client_type === "telegram_official" || appLow.includes("telegram")
+            );
             if (s.current) {
               st.className = "risk-text-safe";
               st.textContent = t.currentSyncTag;
-            } else {
+            } else if (isNg) {
+              st.className = "risk-text-nayagram";
+              st.textContent = t.nayagramLoginTag;
+            } else if (isTg) {
               st.className = "risk-text-watch";
+              st.textContent = t.telegramLoginTag;
+            } else {
+              st.className = "risk-text-alert";
               st.textContent = t.externalLoginTag;
             }
             statusTd.appendChild(st);
@@ -2195,6 +2648,7 @@
         const btn = $("refreshBtn");
         const lbl = $("refreshBtnLabel");
         $("refreshIcon").classList.add("spin");
+        if ($("dashRefreshIcon")) $("dashRefreshIcon").classList.add("spin");
         if (manualTrigger && lbl) {
           lbl.textContent = t.refreshing;
         }
@@ -2253,6 +2707,7 @@
         } finally {
           state.fetching = false;
           $("refreshIcon").classList.remove("spin");
+          if ($("dashRefreshIcon")) $("dashRefreshIcon").classList.remove("spin");
           restartProgressBar();
         }
       }
@@ -2263,6 +2718,35 @@
       $("langEn").addEventListener("click", () => applyLanguage("en"));
       $("langBn").addEventListener("click", () => applyLanguage("bn"));
       $("refreshBtn").addEventListener("click", () => refreshCodes(true));
+      $("dashRefreshBtn").addEventListener("click", () => refreshCodes(true));
+
+      function openSecurityDashboard() {
+        const bd = $("secModalBackdrop");
+        bd.classList.add("open");
+        bd.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        renderSecurityMonitor();
+        $("closeDashBtn").focus();
+      }
+
+      function closeSecurityDashboard() {
+        const bd = $("secModalBackdrop");
+        bd.classList.remove("open");
+        bd.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        $("openDashBtn").focus();
+      }
+
+      $("openDashBtn").addEventListener("click", openSecurityDashboard);
+      $("closeDashBtn").addEventListener("click", closeSecurityDashboard);
+      $("secModalBackdrop").addEventListener("click", (e) => {
+        if (e.target === $("secModalBackdrop")) closeSecurityDashboard();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && $("secModalBackdrop").classList.contains("open")) {
+          closeSecurityDashboard();
+        }
+      });
 
       $("tabEvents").addEventListener("click", () => {
         state.activeSecTab = "events";

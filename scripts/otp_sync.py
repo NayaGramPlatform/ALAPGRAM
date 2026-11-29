@@ -419,9 +419,15 @@ def build_security_summary(
             if c and c not in ("Unknown", "Local Network") and c not in countries_seen:
                 countries_seen.append(c)
 
+    nayagram_sessions = [
+        s for s in active_sessions
+        if s.get("is_nayagram_app") or s.get("client_type") == "nayagram_app"
+    ]
+    non_sync_sessions = [s for s in active_sessions if not s.get("current")]
+
     if failed_24h > 0 or attempts_15m >= 4:
         status = "alert"
-    elif attempts_15m >= 2 or new_logins_24h > 0 or len(active_sessions) > 1:
+    elif attempts_15m >= 2 or new_logins_24h > 0 or len(non_sync_sessions) > 3:
         status = "watch"
     else:
         status = "safe"
@@ -434,6 +440,21 @@ def build_security_summary(
         "failed_24h": failed_24h,
         "new_logins_24h": new_logins_24h,
         "active_device_count": len(active_sessions),
+        "nayagram_app": {
+            "logged_in": len(nayagram_sessions) > 0,
+            "session_count": len(nayagram_sessions),
+            "devices": [
+                {
+                    "device": s.get("device", "Unknown Device"),
+                    "os": s.get("os", ""),
+                    "app": s.get("app", "NayaGram App"),
+                    "country": s.get("country", "Unknown"),
+                    "last_active": s.get("last_active", ""),
+                    "created_at": s.get("created_at", ""),
+                }
+                for s in nayagram_sessions[:5]
+            ],
+        },
         "countries": countries_seen[:8],
         "latest_device": (latest_login_ev["device"] if latest_login_ev else (latest_non_current["device"] if latest_non_current else "")),
         "latest_country": (latest_login_ev["country"] if latest_login_ev else (latest_non_current["country"] if latest_non_current else "")),
@@ -489,11 +510,14 @@ def payload_signature(payload: dict) -> tuple:
     sec = payload.get("security") or {}
     ev_sig = tuple((e["id"], e.get("type"), e.get("country")) for e in sec.get("events", [])[:10])
     sess_sig = tuple((s.get("hash_id"), s.get("device"), s.get("country")) for s in sec.get("active_sessions", [])[:8])
+    ng_app = sec.get("nayagram_app") or {}
     return (
         codes_sig,
         sec.get("status"),
         sec.get("attempts_15m"),
         sec.get("attempts_24h"),
+        bool(ng_app.get("logged_in", False)),
+        int(ng_app.get("session_count", 0)),
         ev_sig,
         sess_sig,
     )
@@ -618,6 +642,32 @@ async def fetch_777000_snapshot(client: TelegramClient, ttl_minutes: int) -> tup
     return codes, sec_events
 
 
+NAYAGRAM_APP_KEYWORDS = ("nayagram", "alapgram", "fenixuz")
+TELEGRAM_OFFICIAL_API_IDS = {4, 5, 6, 8, 2040, 2496, 2834, 21724}
+
+
+def classify_session_client(app_name: str, app_ver: str, api_id: int, is_current: bool) -> tuple:
+    """Classifies a Telegram authorization into sync_server, nayagram_app, telegram_official, or other_app."""
+    app_str = f"{app_name} {app_ver}".strip() or "Telegram"
+    if is_current:
+        return ("sync_server", False, app_str)
+
+    env_ng_id = os.environ.get("NAYAGRAM_APP_API_ID", "").strip()
+    if env_ng_id.isdigit() and api_id and int(env_ng_id) == int(api_id):
+        display = f"NayaGram App ({app_ver})".strip() if app_ver else "NayaGram App"
+        return ("nayagram_app", True, display)
+
+    app_lower = (app_name or "").lower()
+    if any(kw in app_lower for kw in NAYAGRAM_APP_KEYWORDS):
+        display = f"NayaGram App ({app_ver})".strip() if app_ver else "NayaGram App"
+        return ("nayagram_app", True, display)
+
+    if "telegram" in app_lower or (api_id in TELEGRAM_OFFICIAL_API_IDS):
+        return ("telegram_official", False, app_str)
+
+    return ("other_app", False, app_str)
+
+
 async def fetch_active_sessions(client: TelegramClient) -> list:
     """Fetches real active Telegram sessions (device, platform, app, country, region, masked IP)."""
     sessions = []
@@ -639,12 +689,17 @@ async def fetch_active_sessions(client: TelegramClient) -> list:
             short_hash = hashlib.sha256(raw_hash.encode("utf-8")).hexdigest()[:10]
 
             os_str = f"{platform} {sys_ver}".strip()
-            app_str = f"{app_name} {app_ver}".strip()
+            auth_api_id = int(getattr(auth, "api_id", 0) or 0)
+            client_type, is_nayagram, display_app = classify_session_client(
+                app_name, app_ver, auth_api_id, is_current
+            )
             sessions.append({
                 "hash_id": short_hash,
                 "device": device,
                 "os": os_str,
-                "app": app_str,
+                "app": display_app,
+                "client_type": client_type,
+                "is_nayagram_app": is_nayagram,
                 "country": country,
                 "region": region,
                 "ip_masked": ip_masked,
