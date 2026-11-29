@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-11-29T07:20:03Z",
+  "updated_at": "2026-11-29T07:32:48Z",
   "codes": [],
   "security": {
     "status": "safe",
@@ -13,23 +13,13 @@
     "new_logins_24h": 0,
     "active_device_count": 3,
     "nayagram_app": {
-      "logged_in": true,
-      "session_count": 1,
-      "devices": [
-        {
-          "device": "POCO POCO M2",
-          "os": "Android 11 (30)",
-          "app": "NayaGram App (1.4.1)",
-          "country": "Gaibandha, Bangladesh",
-          "last_active": "2026-11-29T07:19:56Z",
-          "created_at": "2026-11-27T05:29:34Z"
-        }
-      ]
+      "logged_in": false,
+      "session_count": 0,
+      "devices": []
     },
     "countries": [
       "Singapore, Singapore",
-      "Gaibandha, Bangladesh",
-      "Bangladesh"
+      "Gaibandha, Bangladesh"
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
@@ -38,7 +28,7 @@
         "id": "ev_12112",
         "type": "otp_request",
         "received_at": "2026-11-29T06:10:01Z",
-        "device": "Telegram / NayaGram App",
+        "device": "Telegram Service (+42777)",
         "location": "Telegram Cloud",
         "country": "Unknown",
         "ip_masked": "",
@@ -50,8 +40,11 @@
       {
         "hash_id": "5feceb66ff",
         "device": "PC 64bit",
-        "os": "Android 6.8.0",
+        "os": "Android 7.0.0",
         "app": "GramTeam 1.46.0",
+        "app_name": "GramTeam",
+        "app_version": "1.46.0",
+        "version_code": "",
         "client_type": "sync_server",
         "is_nayagram_app": false,
         "country": "Singapore, Singapore",
@@ -59,15 +52,18 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-11-29T07:13:10Z"
+        "last_active": "2026-11-29T07:32:47Z"
       },
       {
         "hash_id": "2ab31626ef",
         "device": "POCO POCO M2",
         "os": "Android 11 (30)",
-        "app": "NayaGram App (1.4.1)",
-        "client_type": "nayagram_app",
-        "is_nayagram_app": true,
+        "app": "FenixUz 1.4.1",
+        "app_name": "FenixUz",
+        "app_version": "1.4.1",
+        "version_code": "",
+        "client_type": "other_app",
+        "is_nayagram_app": false,
         "country": "Gaibandha, Bangladesh",
         "region": "",
         "ip_masked": "",
@@ -80,6 +76,9 @@
         "device": "POCO POCO M2",
         "os": "Android 11 (30)",
         "app": "Telegram Android 13.3.1",
+        "app_name": "Telegram Android",
+        "app_version": "13.3.1",
+        "version_code": "",
         "client_type": "telegram_official",
         "is_nayagram_app": false,
         "country": "Gaibandha, Bangladesh",
@@ -90,20 +89,6 @@
         "last_active": "2026-11-29T07:12:32Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_dc560e6dbf23",
-        "country": "Bangladesh",
-        "country_code": "BD",
-        "city": "Gaibandha",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "103.91.x.x",
-        "attempts": 5,
-        "hits_10m": 5,
-        "first_seen": "2026-11-29T07:14:23Z",
-        "last_seen": "2026-11-29T07:15:39Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
