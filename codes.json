@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-11-29T09:07:19Z",
+  "updated_at": "2026-11-29T09:11:56Z",
   "codes": [
     {
       "id": "tg_12120",
@@ -15,7 +15,7 @@
   ],
   "security": {
     "status": "safe",
-    "attempts_15m": 1,
+    "attempts_15m": 0,
     "attempts_1h": 1,
     "attempts_24h": 3,
     "failed_24h": 0,
@@ -113,7 +113,7 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-11-29T09:06:59Z"
+        "last_active": "2026-11-29T09:07:54Z"
       },
       {
         "hash_id": "2ab31626ef",
@@ -130,7 +130,7 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-11-29T08:02:31Z",
-        "last_active": "2026-11-29T09:06:59Z"
+        "last_active": "2026-11-29T09:10:52Z"
       },
       {
         "hash_id": "336914d3e9",
@@ -160,8 +160,8 @@
         "ip_masked": "103.91.x.x",
         "attempts": 1,
         "hits_10m": 1,
-        "first_seen": "2026-11-29T09:07:15Z",
-        "last_seen": "2026-11-29T09:07:15Z",
+        "first_seen": "2026-11-29T09:08:05Z",
+        "last_seen": "2026-11-29T09:08:05Z",
         "risk": "normal"
       }
     ]
