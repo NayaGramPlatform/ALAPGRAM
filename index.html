@@ -200,6 +200,7 @@
     html[data-motion="smooth"] .dash-launcher,
     html[data-motion="smooth"] .app-banner,
     html[data-motion="smooth"] .otp-well,
+    html[data-motion="smooth"] .otp-copy-row,
     html[data-motion="smooth"] .dash-modal,
     html[data-motion="smooth"] .settings-modal,
     html[data-motion="smooth"] .icon-btn,
@@ -222,7 +223,41 @@
       outline-offset: 2px;
     }
 
+
+    /* Luminous Floating White Starfield Canvas (Dark Mode Only) */
+    .starfield-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 480ms ease;
+    }
+
+    html[data-theme="light"] .starfield-canvas {
+      opacity: 0;
+    }
+
+    html[data-theme="dark"] .panel,
+    html[data-theme="dark"] .dash-launcher,
+    html[data-theme="dark"] .app-banner {
+      background: rgba(15, 24, 42, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    html[data-theme="dark"] .bd-clock-badge,
+    html[data-theme="dark"] .icon-btn {
+      background: rgba(15, 24, 42, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
     .container {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 720px;
       margin: 0 auto;
@@ -874,9 +909,11 @@
       gap: 8px;
       font-size: 14.5px;
       font-weight: 800;
-      color: var(--text);
+      color: var(--accent-bright);
       flex-wrap: wrap;
     }
+    .dash-ng-row.logged-in { color: var(--safe); }
+    .dash-ng-row.logged-out { color: var(--watch); }
 
     .dash-ng-dot {
       width: 10px;
@@ -1740,6 +1777,7 @@
   </style>
 </head>
 <body>
+  <canvas id="starfieldCanvas" class="starfield-canvas" aria-hidden="true"></canvas>
   <div class="container">
     <header class="topbar">
       <div class="brand">
@@ -1830,7 +1868,7 @@
       <section class="dash-launcher" aria-label="Security Dashboard Launcher">
         <div class="dash-launcher-top">
           <div class="dash-summary-group">
-            <div class="dash-ng-row">
+            <div id="quickNgRow" class="dash-ng-row logged-out">
               <span id="quickNgDot" class="dash-ng-dot logged-out" aria-hidden="true"></span>
               <span id="quickNgStatus">Checking NayaGram App login status...</span>
             </div>
@@ -2634,7 +2672,9 @@
             opts.day = "2-digit";
             opts.month = "short";
           }
-          const formatted = new Intl.DateTimeFormat("en-GB", opts).format(d);
+          const formatted = new Intl.DateTimeFormat("en-GB", opts)
+            .format(d)
+            .replace(/\b(am|pm)\b/gi, (m) => m.toUpperCase());
           return `${formatted} BST`;
         } catch (_) {
           const bst = new Date(d.getTime() + 6 * 3600 * 1000);
@@ -2707,6 +2747,7 @@
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) metaTheme.setAttribute("content", state.theme === "light" ? "#EFF5FC" : "#070C17");
         updateThemeButton(true);
+        if (typeof starEngine !== "undefined") starEngine.sync();
       }
 
       let themeAnimating = false;
@@ -2838,6 +2879,7 @@
         $("ref60Btn").classList.toggle("active", state.refreshSeconds === 60);
 
         applyAccent(state.accent);
+        if (typeof starEngine !== "undefined") starEngine.sync();
       }
 
       function applyLanguage(lang) {
@@ -3196,7 +3238,25 @@
         $("metricDevicesVal").textContent = String(devCount);
         $("metricDevicesHint").textContent = t.hintSessions;
 
-        const countries = Array.isArray(sec.countries) ? sec.countries : [];
+        const rawCountries = Array.isArray(sec.countries) ? sec.countries : [];
+        const countries = (() => {
+          const cleaned = [];
+          // Prefer more specific "City, Country" entries over bare "Country" duplicates
+          const sorted = [...rawCountries].sort((a, b) => (b.includes(",") ? 1 : 0) - (a.includes(",") ? 1 : 0));
+          const seenCountryCodes = new Set();
+          for (const entry of sorted) {
+            const name = String(entry || "").trim();
+            if (!name) continue;
+            const low = name.toLowerCase();
+            const isBareDuplicate = !name.includes(",") && cleaned.some((c) => c.toLowerCase().endsWith(low));
+            if (isBareDuplicate) continue;
+            const code = detectCountryCode(name);
+            if (code && !name.includes(",") && seenCountryCodes.has(code)) continue;
+            if (code) seenCountryCodes.add(code);
+            if (!cleaned.some((c) => c.toLowerCase() === low)) cleaned.push(name);
+          }
+          return cleaned;
+        })();
         $("metricCountriesVal").textContent = String(countries.length);
         $("metricCountriesHint").textContent = countries.length > 0 ? countries.join(" · ") : t.hintNoCountry;
 
@@ -3226,6 +3286,8 @@
         const ngInfo = resolveNayaGramAppStatus(sec);
         $("quickNgDot").classList.toggle("logged-in", ngInfo.loggedIn);
         $("quickNgDot").classList.toggle("logged-out", !ngInfo.loggedIn);
+        $("quickNgRow").classList.toggle("logged-in", ngInfo.loggedIn);
+        $("quickNgRow").classList.toggle("logged-out", !ngInfo.loggedIn);
 
         const ngBadge = $("ngAppStatusBadge");
         ngBadge.classList.toggle("logged-in", ngInfo.loggedIn);
@@ -3801,7 +3863,8 @@
         if (!state.fetching) {
           state.secondsLeft -= 1;
           if (state.secondsLeft <= 0) {
-            refreshCodes(false);
+            starEngine.sync();
+      refreshCodes(false);
           } else {
             const cdEl = $("countdownText");
             cdEl.textContent = I18N[state.lang].nextIn(state.secondsLeft);
@@ -3814,11 +3877,161 @@
       }, 1000);
 
       document.addEventListener("visibilitychange", () => {
+        if (typeof starEngine !== "undefined") starEngine.sync();
         if (!document.hidden) {
           updateLiveBangladeshClock();
           refreshCodes(false);
         }
       });
+
+
+      // ==================== DARK MODE FLOATING WHITE STARFIELD ENGINE ====================
+      const starEngine = (() => {
+        const canvas = $("starfieldCanvas");
+        if (!canvas || !canvas.getContext) return { sync: () => {} };
+        const ctx = canvas.getContext("2d");
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let stars = [];
+        let rafId = null;
+        let lastTs = 0;
+
+        function createStars(count) {
+          const list = [];
+          for (let i = 0; i < count; i++) {
+            const isSparkle = i % 5 === 0; // 20% 4-point glowing white stars
+            const isBright = i % 7 === 0;
+            list.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: isSparkle ? (1.6 + Math.random() * 1.9) : (0.75 + Math.random() * 1.45),
+              vx: (Math.random() - 0.5) * 9,
+              vy: -(6 + Math.random() * 14), // gently floating upward
+              phase: Math.random() * Math.PI * 2,
+              twinkleSpeed: 1.1 + Math.random() * 2.2,
+              baseAlpha: isBright ? (0.62 + Math.random() * 0.35) : (0.28 + Math.random() * 0.42),
+              sparkle: isSparkle
+            });
+          }
+          return list;
+        }
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const count = Math.min(68, Math.max(36, Math.floor((width * height) / 14500)));
+          stars = createStars(count);
+        }
+
+        function drawSparkleStar(x, y, size, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          // Soft luminous white halo
+          const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 3.1);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${(alpha * 0.85).toFixed(3)})`);
+          grad.addColorStop(0.35, `rgba(224, 242, 254, ${(alpha * 0.32).toFixed(3)})`);
+          grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, 0, size * 3.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Crisp 4-point white star rays
+          const arm = size * 2.55;
+          const inner = size * 0.42;
+          ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha + 0.12).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(0, -arm);
+          ctx.quadraticCurveTo(inner, -inner, arm, 0);
+          ctx.quadraticCurveTo(inner, inner, 0, arm);
+          ctx.quadraticCurveTo(-inner, inner, -arm, 0);
+          ctx.quadraticCurveTo(-inner, -inner, 0, -arm);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function drawFrame(dtSec, timeSec) {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            if (dtSec > 0) {
+              s.x += s.vx * dtSec;
+              s.y += s.vy * dtSec;
+              if (s.y < -14) { s.y = height + 14; s.x = Math.random() * width; }
+              if (s.x < -14) s.x = width + 14;
+              if (s.x > width + 14) s.x = -14;
+            }
+            const twinkle = 0.55 + 0.45 * Math.sin(timeSec * s.twinkleSpeed + s.phase);
+            const alpha = s.baseAlpha * twinkle;
+
+            if (s.sparkle) {
+              drawSparkleStar(s.x, s.y, s.r, alpha);
+            } else {
+              // Glowing white floating dot
+              const glowR = s.r * 2.7;
+              const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, glowR);
+              g.addColorStop(0, `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
+              g.addColorStop(0.45, `rgba(224, 242, 254, ${(alpha * 0.35).toFixed(3)})`);
+              g.addColorStop(1, "rgba(255, 255, 255, 0)");
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, glowR, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha + 0.18).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, s.r * 0.72, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        function loop(ts) {
+          if (state.theme !== "dark" || document.hidden || !state.smoothMotion) {
+            rafId = null;
+            return;
+          }
+          const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+          lastTs = ts;
+          drawFrame(dt, ts / 1000);
+          rafId = requestAnimationFrame(loop);
+        }
+
+        function sync() {
+          if (state.theme !== "dark") {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            return;
+          }
+          if (!width || !height) resize();
+          if (!state.smoothMotion) {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            drawFrame(0, 1.2);
+            return;
+          }
+          if (!rafId && !document.hidden) {
+            lastTs = 0;
+            rafId = requestAnimationFrame(loop);
+          }
+        }
+
+        let resizeTimer = null;
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            resize();
+            if (state.theme === "dark" && !state.smoothMotion) drawFrame(0, 1.2);
+          }, 160);
+        });
+
+        resize();
+        return { sync };
+      })();
 
       // Mount Bangladesh flag next to live clock
       $("bdFlagSlot").appendChild(createFlagSvg("Bangladesh", "BD", "sm"));
