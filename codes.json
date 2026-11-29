@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-11-29T07:12:37Z",
+  "updated_at": "2026-11-29T07:20:03Z",
   "codes": [],
   "security": {
     "status": "safe",
@@ -21,14 +21,15 @@
           "os": "Android 11 (30)",
           "app": "NayaGram App (1.4.1)",
           "country": "Gaibandha, Bangladesh",
-          "last_active": "2026-11-29T07:12:29Z",
+          "last_active": "2026-11-29T07:19:56Z",
           "created_at": "2026-11-27T05:29:34Z"
         }
       ]
     },
     "countries": [
       "Singapore, Singapore",
-      "Gaibandha, Bangladesh"
+      "Gaibandha, Bangladesh",
+      "Bangladesh"
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
@@ -49,7 +50,7 @@
       {
         "hash_id": "5feceb66ff",
         "device": "PC 64bit",
-        "os": "Android 7.0.0",
+        "os": "Android 6.8.0",
         "app": "GramTeam 1.46.0",
         "client_type": "sync_server",
         "is_nayagram_app": false,
@@ -58,7 +59,21 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-11-29T06:41:04Z"
+        "last_active": "2026-11-29T07:13:10Z"
+      },
+      {
+        "hash_id": "2ab31626ef",
+        "device": "POCO POCO M2",
+        "os": "Android 11 (30)",
+        "app": "NayaGram App (1.4.1)",
+        "client_type": "nayagram_app",
+        "is_nayagram_app": true,
+        "country": "Gaibandha, Bangladesh",
+        "region": "",
+        "ip_masked": "",
+        "current": false,
+        "created_at": "2026-11-27T05:29:34Z",
+        "last_active": "2026-11-29T07:19:56Z"
       },
       {
         "hash_id": "336914d3e9",
@@ -73,22 +88,22 @@
         "current": false,
         "created_at": "2026-03-26T10:12:32Z",
         "last_active": "2026-11-29T07:12:32Z"
-      },
-      {
-        "hash_id": "2ab31626ef",
-        "device": "POCO POCO M2",
-        "os": "Android 11 (30)",
-        "app": "NayaGram App (1.4.1)",
-        "client_type": "nayagram_app",
-        "is_nayagram_app": true,
-        "country": "Gaibandha, Bangladesh",
-        "region": "",
-        "ip_masked": "",
-        "current": false,
-        "created_at": "2026-11-27T05:29:34Z",
-        "last_active": "2026-11-29T07:12:29Z"
       }
     ],
-    "portal_access": []
+    "portal_access": [
+      {
+        "id": "vis_dc560e6dbf23",
+        "country": "Bangladesh",
+        "country_code": "BD",
+        "city": "Gaibandha",
+        "device": "Android Device \u00b7 Chrome",
+        "ip_masked": "103.91.x.x",
+        "attempts": 5,
+        "hits_10m": 5,
+        "first_seen": "2026-11-29T07:14:23Z",
+        "last_seen": "2026-11-29T07:15:39Z",
+        "risk": "normal"
+      }
+    ]
   }
 }
