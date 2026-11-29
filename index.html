@@ -1,51 +1,58 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0A0F1A">
-  <title>NayaGram — Verification codes</title>
-  <meta name="description" content="Live verification codes for the NayaGram test account. Refreshes automatically every 25 seconds.">
-  <meta property="og:title" content="NayaGram — Verification codes">
-  <meta property="og:description" content="Live verification codes for the NayaGram test account. All times are in UTC.">
+  <title>NayaGram — Verification Codes & Security Monitor</title>
+  <meta name="description" content="Live verification codes and security monitor for the NayaGram review test account. Times shown in Bangladesh Time (BST) and UTC.">
+  <meta property="og:title" content="NayaGram — Verification Codes & Security Monitor">
+  <meta property="og:description" content="Live +42777 verification codes, country & device security log, and Bangladesh Standard Time (BST) for the NayaGram test account.">
   <meta property="og:image" content="https://i.postimg.cc/28x52GSZ/NG-Cyan-Logo.png">
   <link rel="icon" type="image/png" href="./assets/ng-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0A0F1A;
       --surface: #111B2E;
-      --surface-hover: #182742;
+      --surface-hover: #192844;
       --surface-subtle: #0D1524;
       --otp-well: #070C15;
-      --otp-border: #1E4E75;
-      --border: #1E2E4A;
-      --border-strong: #2E466E;
+      --otp-border: #1E5480;
+      --border: #223554;
+      --border-strong: #35527D;
       --text: #FFFFFF;
-      --text-secondary: #E2ECF8;
-      --text-muted: #B0C4DE;
-      --brand-accent: #22D3EE;
-      --countdown-color: #22D3EE;
+      --text-secondary: #ECF3FC;
+      --text-muted: #CBD9EC;
+      --brand-accent: #38BDF8;
+      --countdown-color: #38BDF8;
       --countdown-soon: #FBBF24;
       --title-color: #38BDF8;
       --accent: #0EA5E9;
+      --accent-strong: #2563EB;
       --accent-hover: #38BDF8;
-      --accent-text: #031320;
+      --accent-text: #FFFFFF;
       --otp-color: #FFFFFF;
       --live: #22C55E;
       --copied-bg: #16A34A;
       --copied-text: #FFFFFF;
+      --safe: #22C55E;
+      --safe-bg: rgba(34, 197, 94, 0.14);
       --warn: #FBBF24;
-      --theme-btn-bg: #16233B;
-      --theme-btn-color: #FCD34D;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --danger: #F87171;
+      --danger-bg: rgba(248, 113, 113, 0.16);
+      --theme-btn-bg: #16243D;
+      --theme-btn-color: #FDE047;
       --seg-bg: #0D1524;
       --seg-active-bg: #0EA5E9;
-      --seg-active-text: #031320;
-      --focus-ring: rgba(56, 189, 248, 0.6);
+      --seg-active-text: #FFFFFF;
+      --focus-ring: rgba(56, 189, 248, 0.65);
       --logo-shadow: 0 10px 26px -6px rgba(14, 165, 233, 0.45);
-      --panel-shadow: 0 18px 42px -20px rgba(0, 0, 0, 0.75);
+      --panel-shadow: 0 18px 42px -20px rgba(0, 0, 0, 0.72);
+      --refresh-shadow: 0 8px 20px -6px rgba(14, 165, 233, 0.55);
       --radius-lg: 18px;
       --radius-md: 12px;
       --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -53,37 +60,44 @@
     }
 
     [data-theme="light"] {
-      --bg: #F2F6FB;
+      --bg: #F1F6FC;
       --surface: #FFFFFF;
-      --surface-hover: #EAF2FA;
-      --surface-subtle: #F7FAFE;
-      --otp-well: #EDF6FF;
-      --otp-border: #7DD3FC;
-      --border: #CBD9E8;
-      --border-strong: #94B4D4;
-      --text: #0A1628;
-      --text-secondary: #1E324B;
-      --text-muted: #425B78;
+      --surface-hover: #E8F1FB;
+      --surface-subtle: #F6FAFF;
+      --otp-well: #EBF5FF;
+      --otp-border: #38BDF8;
+      --border: #C4D6EA;
+      --border-strong: #8EB1D6;
+      --text: #081426;
+      --text-secondary: #102540;
+      --text-muted: #2C4666;
       --brand-accent: #0284C7;
-      --countdown-color: #0284C7;
-      --countdown-soon: #D97706;
+      --countdown-color: #0369A1;
+      --countdown-soon: #B45309;
       --title-color: #0369A1;
       --accent: #0284C7;
+      --accent-strong: #1D4ED8;
       --accent-hover: #0369A1;
       --accent-text: #FFFFFF;
       --otp-color: #0369A1;
       --live: #15803D;
       --copied-bg: #15803D;
       --copied-text: #FFFFFF;
+      --safe: #15803D;
+      --safe-bg: rgba(21, 128, 61, 0.12);
       --warn: #B45309;
-      --theme-btn-bg: #E6EFF8;
+      --warn-bg: rgba(180, 83, 9, 0.12);
+      --danger: #B91C1C;
+      --danger-bg: rgba(185, 28, 28, 0.12);
+      --theme-btn-bg: #E4EEF9;
       --theme-btn-color: #0369A1;
-      --seg-bg: #E2ECF6;
+      --seg-bg: #E1ECF8;
       --seg-active-bg: #0284C7;
       --seg-active-text: #FFFFFF;
-      --focus-ring: rgba(2, 132, 199, 0.45);
+      --focus-ring: rgba(2, 132, 199, 0.5);
       --logo-shadow: 0 10px 22px -6px rgba(2, 132, 199, 0.28);
       --panel-shadow: 0 14px 36px -20px rgba(10, 22, 40, 0.18);
+      --refresh-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.42);
     }
 
     *, *::before, *::after {
@@ -112,6 +126,7 @@
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 16px;
+      font-weight: 600;
       line-height: 1.5;
       display: flex;
       flex-direction: column;
@@ -120,21 +135,21 @@
 
     .container {
       width: 100%;
-      max-width: 760px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 20px 18px 28px;
+      padding: 20px 20px 32px;
       flex: 1;
       display: flex;
       flex-direction: column;
       min-width: 0;
     }
 
-    /* Header */
+    /* Top Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
       min-width: 0;
@@ -151,9 +166,9 @@
     }
 
     .brand-logo-wrap {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
       overflow: hidden;
       flex-shrink: 0;
       display: grid;
@@ -173,31 +188,16 @@
     .brand-logo-fallback {
       display: none;
       font-weight: 800;
-      font-size: 24px;
+      font-size: 22px;
       color: var(--brand-accent);
     }
 
     .brand-name {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1;
       color: var(--brand-accent);
-      text-shadow: 0 0 24px rgba(34, 211, 238, 0.22);
-    }
-
-    [data-theme="light"] .brand-name {
-      text-shadow: none;
-    }
-
-    .countdown-val {
-      color: var(--countdown-color);
-      font-weight: 700;
-      transition: color 180ms ease;
-    }
-
-    .countdown-val.soon {
-      color: var(--countdown-soon);
     }
 
     .header-controls {
@@ -207,7 +207,6 @@
       flex-shrink: 0;
     }
 
-    /* Upgraded Sleek Dark / Light Theme Toggle */
     .theme-btn {
       display: inline-flex;
       align-items: center;
@@ -215,13 +214,13 @@
       gap: 6px;
       min-width: 44px;
       height: 44px;
-      padding: 0 12px;
+      padding: 0 13px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       background: var(--theme-btn-bg);
       color: var(--theme-btn-color);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -239,6 +238,8 @@
     .theme-btn:focus-visible,
     .seg-btn:focus-visible,
     .btn:focus-visible,
+    .refresh-btn:focus-visible,
+    .play-cta:focus-visible,
     .footer-link:focus-visible {
       outline: 2px solid var(--focus-ring);
       outline-offset: 2px;
@@ -249,7 +250,7 @@
       align-items: center;
       padding: 3px;
       background: var(--seg-bg);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-md);
       gap: 2px;
     }
@@ -259,9 +260,9 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
-      padding: 8px 12px;
+      padding: 8px 13px;
       min-height: 36px;
       border-radius: 8px;
       cursor: pointer;
@@ -279,48 +280,64 @@
       color: var(--seg-active-text);
     }
 
-    /* Compact High-Contrast Title Block */
+    /* Hero & Live Bangladesh Clock */
     .hero {
-      padding: 20px 0 14px;
+      padding: 20px 0 12px;
     }
 
-    .hero h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.95rem, 5vw, 2.6rem);
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 4.2vw, 2.2rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--title-color);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--text);
       text-wrap: balance;
     }
 
-    .hero-sub {
-      margin: 0;
-      color: var(--text-secondary);
-      font-size: 15.5px;
-      font-weight: 500;
-      line-height: 1.45;
+    .bd-clock-inline {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand-accent);
+      white-space: nowrap;
     }
 
-    /* Tight Single-Line Live Status Bar */
+    .hero-sub {
+      margin: 8px 0 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Live Status Bar + Upgraded Refresh Button */
     .status-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px 14px;
-      padding: 6px 0 14px;
+      gap: 12px 16px;
+      padding: 8px 0 16px;
     }
 
     .status-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 9px;
+      gap: 6px 10px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
       min-width: 0;
     }
 
@@ -328,8 +345,8 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      color: var(--live);
-      font-weight: 700;
+      color: var(--text);
+      font-weight: 800;
     }
 
     .live-dot {
@@ -345,8 +362,8 @@
     }
 
     .sep {
-      color: var(--text-muted);
-      user-select: none;
+      color: var(--border-strong);
+      font-weight: 800;
     }
 
     .mono {
@@ -354,13 +371,60 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .countdown-val {
+      color: var(--countdown-color);
+      font-weight: 800;
+      transition: color 180ms ease;
+    }
+
+    .countdown-val.soon {
+      color: var(--countdown-soon);
+    }
+
+    /* Redesigned Tactile Refresh Button */
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: var(--refresh-shadow);
+      transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, background 160ms ease;
+    }
+
+    .refresh-btn:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .refresh-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .refresh-btn.updated {
+      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+      box-shadow: 0 8px 18px -6px rgba(22, 163, 74, 0.55);
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 42px;
-      padding: 9px 16px;
+      min-height: 44px;
+      padding: 10px 18px;
       border-radius: var(--radius-md);
       font-family: inherit;
       font-size: 14.5px;
@@ -368,7 +432,7 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
       transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
@@ -384,21 +448,22 @@
     }
 
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
     .btn-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
       border-color: transparent;
-      color: var(--accent-text);
+      color: #FFFFFF;
       min-height: 50px;
-      padding: 10px 22px;
+      padding: 10px 24px;
       font-size: 15.5px;
+      font-weight: 800;
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
+      filter: brightness(1.08);
       border-color: transparent;
     }
 
@@ -409,14 +474,14 @@
     }
 
     .spin {
-      animation: spin 0.75s linear infinite;
+      animation: spin 0.72s linear infinite;
     }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
 
-    /* Main Above-the-Fold OTP Panel */
+    /* Main Surfaces */
     .panel {
       width: 100%;
       background: var(--surface);
@@ -424,6 +489,10 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--panel-shadow);
       overflow: hidden;
+    }
+
+    .panel + .panel {
+      margin-top: 22px;
     }
 
     .progress-track {
@@ -443,21 +512,21 @@
 
     .error-banner {
       display: none;
-      padding: 12px 18px;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 13px 20px;
+      font-size: 14.5px;
+      font-weight: 700;
       color: var(--warn);
       border-bottom: 1px solid var(--border);
-      background: rgba(251, 191, 36, 0.08);
+      background: var(--warn-bg);
     }
 
     .error-banner.visible {
       display: block;
     }
 
-    /* Prominent Single-Line OTP Copy Box */
+    /* OTP Copy Stage */
     .otp-stage {
-      padding: 22px 20px;
+      padding: 22px 22px;
     }
 
     .otp-head {
@@ -471,15 +540,15 @@
 
     .otp-stage-label {
       margin: 0;
-      font-size: 14.5px;
-      font-weight: 700;
+      font-size: 15.5px;
+      font-weight: 800;
       color: var(--brand-accent);
     }
 
     .otp-sender {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
     }
 
     .otp-copy-row {
@@ -502,7 +571,7 @@
     .otp-digits {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: clamp(2rem, 8.5vw, 3.3rem);
+      font-size: clamp(2rem, 8vw, 3.35rem);
       font-weight: 800;
       letter-spacing: 0.16em;
       color: var(--otp-color);
@@ -521,32 +590,42 @@
     }
 
     .otp-meta {
-      margin-top: 12px;
+      margin-top: 13px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 5px 9px;
-      font-size: 14px;
-      font-weight: 600;
+      gap: 6px 10px;
+      font-size: 14.5px;
+      font-weight: 700;
       color: var(--text-secondary);
+    }
+
+    .time-bd {
+      color: var(--brand-accent);
+      font-weight: 800;
+    }
+
+    .time-utc {
+      color: var(--text-muted);
+      font-weight: 700;
     }
 
     .empty-helper {
       margin: 14px 0 0;
-      font-size: 14.5px;
-      font-weight: 500;
+      font-size: 15px;
+      font-weight: 700;
       color: var(--text-secondary);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    /* Previous Recent Codes */
+    /* Recent Codes History */
     .history-header {
-      padding: 12px 20px;
+      padding: 12px 22px;
       border-top: 1px solid var(--border);
       background: var(--surface-subtle);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
     }
 
     .codes-list {
@@ -560,21 +639,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 20px;
+      padding: 15px 22px;
       border-top: 1px solid var(--border);
     }
 
     .code-left {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       min-width: 0;
     }
 
     .code-value {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: 0.16em;
       color: var(--otp-color);
@@ -586,12 +665,321 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 4px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Security Monitor Panel */
+    .sec-header {
+      padding: 20px 22px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .sec-sub {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .sec-status-text {
+      font-size: 14.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      padding: 7px 12px;
+      border-radius: 10px;
+      line-height: 1.2;
+    }
+
+    .sec-status-text.safe {
+      color: var(--safe);
+      background: var(--safe-bg);
+    }
+
+    .sec-status-text.watch {
+      color: var(--warn);
+      background: var(--warn-bg);
+    }
+
+    .sec-status-text.alert {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    /* 3-Column Tabular Metrics Strip (Flat Hairline Dividers, Zero Nested Cards) */
+    .sec-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .sec-metric {
+      padding: 15px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .sec-metric + .sec-metric {
+      border-left: 1px solid var(--border);
+    }
+
+    .sec-metric-label {
       font-size: 13.5px;
+      font-weight: 700;
       color: var(--text-muted);
     }
 
+    .sec-metric-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .sec-metric-hint {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brand-accent);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Security Filter Tabs Bar */
+    .sec-tabs-bar {
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 3px;
+      background: var(--seg-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+    }
+
+    .sec-tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .sec-tab-btn:hover:not(.active) {
+      color: var(--text);
+    }
+
+    .sec-tab-btn.active {
+      background: var(--seg-active-bg);
+      color: var(--seg-active-text);
+    }
+
+    .sec-note {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* High-Density Security Log Table */
+    .sec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .sec-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .sec-table th {
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .sec-table td {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .sec-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .sec-table tbody tr:hover {
+      background: var(--surface-hover);
+    }
+
+    .sec-cell-primary {
+      color: var(--text);
+      font-weight: 800;
+      display: block;
+    }
+
+    .sec-cell-sub {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .risk-text-safe { color: var(--safe); font-weight: 800; }
+    .risk-text-watch { color: var(--warn); font-weight: 800; }
+    .risk-text-alert { color: var(--danger); font-weight: 800; }
+
+    .sec-empty {
+      padding: 26px 22px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Official App Download Strip */
+    .app-banner {
+      margin-top: 22px;
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--panel-shadow);
+    }
+
+    .app-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    .app-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--accent);
+      background: var(--surface-subtle);
+      display: grid;
+      place-items: center;
+    }
+
+    .app-icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .app-desc {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .play-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 22px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: var(--refresh-shadow);
+      transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease;
+    }
+
+    .play-cta:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .play-cta:active {
+      transform: scale(0.97);
+    }
+
     .skeleton-wrap {
-      padding: 28px 20px;
+      padding: 28px 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -609,13 +997,14 @@
       width: 44%;
     }
 
-    /* Ultra-Clean Minimal Footer (No GitHub Link) */
+    /* Crisp Bold Minimal Footer */
     .footer {
       margin-top: auto;
       padding-top: 26px;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 700;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -623,13 +1012,13 @@
 
     .footer-line {
       margin: 0;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .footer-link {
       color: var(--brand-accent);
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .footer-link:hover {
@@ -637,9 +1026,19 @@
       text-underline-offset: 3px;
     }
 
+    @media (max-width: 680px) {
+      .sec-metrics {
+        grid-template-columns: 1fr;
+      }
+      .sec-metric + .sec-metric {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+      }
+    }
+
     @media (max-width: 560px) {
       .container {
-        padding: 14px 14px 24px;
+        padding: 14px 14px 26px;
       }
       .topbar {
         padding-bottom: 14px;
@@ -649,9 +1048,9 @@
         gap: 10px;
       }
       .brand-logo-wrap {
-        width: 58px;
-        height: 58px;
-        border-radius: 15px;
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
       }
       .brand-name {
         font-size: 22px;
@@ -666,13 +1065,10 @@
       }
       .seg-btn {
         padding: 7px 10px;
-        font-size: 13px;
+        font-size: 13.5px;
       }
       .hero {
         padding: 16px 0 10px;
-      }
-      .status-row {
-        padding: 4px 0 12px;
       }
       .otp-stage {
         padding: 18px 14px;
@@ -687,8 +1083,25 @@
       .otp-copy-row .btn {
         width: 100%;
       }
+      .refresh-btn {
+        width: 100%;
+      }
       .code-item {
         padding: 14px;
+      }
+      .sec-header,
+      .sec-tabs-bar {
+        padding: 15px 14px;
+      }
+      .sec-table th,
+      .sec-table td {
+        padding: 11px 12px;
+      }
+      .app-banner {
+        padding: 16px 14px;
+      }
+      .play-cta {
+        width: 100%;
       }
     }
 
@@ -706,7 +1119,7 @@
 <body>
   <div class="container">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="NayaGram Verification codes">
+      <a class="brand" href="./" aria-label="NayaGram Verification Codes">
         <span class="brand-logo-wrap">
           <img
             class="brand-logo"
@@ -741,9 +1154,12 @@
 
     <main>
       <section class="hero">
-        <h1 id="pageTitle">Verification codes</h1>
+        <div class="hero-top">
+          <h1 id="pageTitle">Verification codes</h1>
+          <span id="bdClock" class="bd-clock-inline">BD Time: --:--:-- BST</span>
+        </div>
         <p id="pageSubtitle" class="hero-sub">
-          Login codes for the NayaGram test account · Newest first · Auto-refresh 25 s
+          Login codes for the NayaGram review test account · Bangladesh Time (BST) &amp; UTC · Auto-refresh 25 s
         </p>
       </section>
 
@@ -754,20 +1170,21 @@
             <span id="liveText">Live</span>
           </span>
           <span class="sep" aria-hidden="true">·</span>
-          <span id="countdownText" class="mono countdown-val">25s</span>
+          <span id="countdownText" class="mono countdown-val">Next 25s</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span id="lastRefreshedTime" class="mono">--.--.----, --:--:-- UTC</span>
+          <span id="lastRefreshedTime" class="mono">--:--:-- BST</span>
         </div>
 
-        <button id="refreshBtn" class="btn" type="button">
-          <svg id="refreshIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="refreshBtn" class="refresh-btn" type="button">
+          <svg id="refreshIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
             <polyline points="21 3 21 9 15 9"></polyline>
           </svg>
-          <span id="refreshBtnLabel">Refresh</span>
+          <span id="refreshBtnLabel">Refresh Now</span>
         </button>
       </section>
 
+      <!-- Primary Live OTP Card -->
       <section class="panel" aria-live="polite" aria-atomic="false">
         <div class="progress-track" aria-hidden="true">
           <div id="progressBar" class="progress-bar"></div>
@@ -782,11 +1199,85 @@
           </div>
         </div>
       </section>
+
+      <!-- OTP & Login Security Monitor -->
+      <section class="panel" aria-label="OTP Security Monitor">
+        <div class="sec-header">
+          <div class="sec-title-group">
+            <h2 id="secTitle" class="sec-title">Test Account Security Monitor</h2>
+            <p id="secSubtitle" class="sec-sub">
+              Tracks OTP attempt count, country, device &amp; active logins to guard against unauthorized access
+            </p>
+          </div>
+          <div id="secStatusBadge" class="sec-status-text safe">Safe · Normal</div>
+        </div>
+
+        <div class="sec-metrics">
+          <div class="sec-metric">
+            <span id="metricAttemptsLabel" class="sec-metric-label">OTP Attempts (15m / 24h)</span>
+            <span id="metricAttemptsVal" class="sec-metric-value">0 / 0</span>
+            <span id="metricAttemptsHint" class="sec-metric-hint">No suspicious burst</span>
+          </div>
+          <div class="sec-metric">
+            <span id="metricDevicesLabel" class="sec-metric-label">Active Devices</span>
+            <span id="metricDevicesVal" class="sec-metric-value">0</span>
+            <span id="metricDevicesHint" class="sec-metric-hint">Telegram active sessions</span>
+          </div>
+          <div class="sec-metric">
+            <span id="metricCountriesLabel" class="sec-metric-label">Countries Detected</span>
+            <span id="metricCountriesVal" class="sec-metric-value">0</span>
+            <span id="metricCountriesHint" class="sec-metric-hint">—</span>
+          </div>
+        </div>
+
+        <div class="sec-tabs-bar">
+          <div class="sec-tabs" role="tablist" aria-label="Security monitor views">
+            <button id="tabEvents" class="sec-tab-btn active" type="button" role="tab" aria-selected="true">OTP &amp; Login Log</button>
+            <button id="tabSessions" class="sec-tab-btn" type="button" role="tab" aria-selected="false">Active Devices</button>
+            <button id="tabPortal" class="sec-tab-btn" type="button" role="tab" aria-selected="false">Portal Checks</button>
+          </div>
+          <span id="secPrivacyNote" class="sec-note">IPs masked for privacy · BST &amp; UTC</span>
+        </div>
+
+        <div id="secTableContainer" class="sec-table-wrap"></div>
+      </section>
+
+      <!-- Official NayaGram App Download Card -->
+      <section class="app-banner" aria-label="Download Official NayaGram Android App">
+        <div class="app-info">
+          <span class="app-icon-box">
+            <img
+              src="./assets/ng-logo.png"
+              alt="NayaGram App icon"
+              referrerpolicy="no-referrer"
+              onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.postimg.cc/28x52GSZ/NG-Cyan-Logo.png';}else{this.style.display='none';}"
+            >
+          </span>
+          <div class="app-text">
+            <h2 id="appCardTitle" class="app-title">NayaGram — Official Android App</h2>
+            <p id="appCardDesc" class="app-desc">Verified on Google Play · Fast, Private &amp; Adaptive Telegram Client</p>
+          </div>
+        </div>
+
+        <a
+          id="appPlayBtn"
+          class="play-cta"
+          href="https://play.google.com/store/apps/details?id=org.nayagram.platform"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.61-1.2V3.014c0-.49.24-.926.61-1.2zm11.24 11.24l2.735 2.735-11.24 6.382 8.505-9.117zm3.873-1.692l2.315 1.314c.64.364.64 1.284 0 1.648l-2.315 1.314-2.99-2.99 2.99-1.286zM6.345 1.829l11.24 6.382-2.735 2.735-8.505-9.117z"/>
+          </svg>
+          <span id="appPlayLabel">Get on Google Play</span>
+        </a>
+      </section>
     </main>
 
     <footer class="footer">
       <p id="footerLine1" class="footer-line">
-        All times are in UTC &middot; <a class="footer-link" href="https://play.google.com/store/apps/details?id=org.nayagram.platform" target="_blank" rel="noopener noreferrer">Google Play</a>
+        Times shown in Bangladesh Standard Time (BST, UTC+6) &amp; UTC &middot;
+        <a class="footer-link" href="https://play.google.com/store/apps/details?id=org.nayagram.platform" target="_blank" rel="noopener noreferrer">Download NayaGram on Google Play</a>
       </p>
       <p id="footerCopy" class="footer-line">
         &copy; 2026 NayaGram &middot; Unofficial Telegram client, not affiliated with Telegram FZ-LLC.
@@ -802,25 +1293,92 @@
       const RAW_API_URL = "https://api.github.com/repos/NayaGramPlatform/ALAPGRAM/contents/codes.json";
       const RAW_CDN_URL = "https://raw.githubusercontent.com/NayaGramPlatform/ALAPGRAM/main/codes.json";
       const LOCAL_JSON_URL = "./codes.json";
+
+      // Strict allowlist for optional ?api= query override to prevent untrusted URL injection
       const LIVE_API_PARAM = (() => {
         try {
-          const u = new URLSearchParams(window.location.search).get("api");
-          return u && /^https:\/\//.test(u) ? u.replace(/\/+$/, "") + "/codes.json" : PRIMARY_LIVE_URL;
-        } catch (_) { return PRIMARY_LIVE_URL; }
+          const raw = new URLSearchParams(window.location.search).get("api");
+          if (!raw) return PRIMARY_LIVE_URL;
+          const parsed = new URL(raw);
+          if (parsed.protocol === "https:" && parsed.hostname === "nayagram-otp-sync.onrender.com") {
+            return `${parsed.origin}/codes.json`;
+          }
+          return PRIMARY_LIVE_URL;
+        } catch (_) {
+          return PRIMARY_LIVE_URL;
+        }
       })();
 
-      const SUN_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>';
-      const MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>';
+      const SUN_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>';
+      const MOON_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>';
+
+      const COUNTRY_FLAGS = {
+        "bangladesh": "🇧🇩",
+        "bd": "🇧🇩",
+        "united states": "🇺🇸",
+        "usa": "🇺🇸",
+        "us": "🇺🇸",
+        "india": "🇮🇳",
+        "in": "🇮🇳",
+        "united kingdom": "🇬🇧",
+        "uk": "🇬🇧",
+        "gb": "🇬🇧",
+        "germany": "🇩🇪",
+        "de": "🇩🇪",
+        "singapore": "🇸🇬",
+        "sg": "🇸🇬",
+        "ireland": "🇮🇪",
+        "ie": "🇮🇪",
+        "netherlands": "🇳🇱",
+        "nl": "🇳🇱",
+        "canada": "🇨🇦",
+        "ca": "🇨🇦",
+        "australia": "🇦🇺",
+        "au": "🇦🇺",
+        "pakistan": "🇵🇰",
+        "pk": "🇵🇰",
+        "saudi arabia": "🇸🇦",
+        "sa": "🇸🇦",
+        "united arab emirates": "🇦🇪",
+        "ae": "🇦🇪",
+        "malaysia": "🇲🇾",
+        "my": "🇲🇾",
+        "indonesia": "🇮🇩",
+        "id": "🇮🇩",
+        "russia": "🇷🇺",
+        "ru": "🇷🇺",
+        "france": "🇫🇷",
+        "fr": "🇫🇷",
+        "japan": "🇯🇵",
+        "jp": "🇯🇵",
+        "brazil": "🇧🇷",
+        "br": "🇧🇷",
+        "turkey": "🇹🇷",
+        "tr": "🇹🇷"
+      };
+
+      function getCountryFlag(country, code) {
+        if (code && /^[A-Z]{2}$/.test(code)) {
+          const cp1 = 0x1F1E6 + (code.charCodeAt(0) - 65);
+          const cp2 = 0x1F1E6 + (code.charCodeAt(1) - 65);
+          return String.fromCodePoint(cp1, cp2);
+        }
+        const key = String(country || "").trim().toLowerCase();
+        return COUNTRY_FLAGS[key] || "🌐";
+      }
 
       const I18N = {
         en: {
-          docTitle: "NayaGram — Verification codes",
+          docTitle: "NayaGram — Verification Codes & Security Monitor",
           title: "Verification codes",
-          subtitle: "Login codes for the NayaGram test account · Newest first · Auto-refresh 25 s",
+          bdClockPrefix: "BD Time: ",
+          subtitle: "Login codes for the NayaGram review test account · Bangladesh Time (BST) & UTC · Auto-refresh 25 s",
           live: "Live",
           reconnecting: "Reconnecting",
           nextIn: (s) => `Next ${s}s`,
-          refresh: "Refresh",
+          refresh: "Refresh Now",
+          refreshing: "Refreshing…",
+          refreshed: "Updated!",
           themeLight: "Light",
           themeDark: "Dark",
           latestOtpLabel: "Latest OTP code",
@@ -831,49 +1389,136 @@
           copy: "Copy",
           copied: "Copied!",
           recentHistory: "Previous codes",
-          emptyPrimary: "No codes yet. Request a login code in NayaGram and it will appear here.",
+          emptyPrimary: "No codes yet. Request a login code in NayaGram and it will appear here automatically.",
           offlineNotice: "Connection lost. Retrying automatically every 25 s.",
-          footerUtcPrefix: "All times are in UTC · ",
+          secTitle: "Test Account Security Monitor",
+          secSubtitle: "Live country, device & attempt counter to detect unauthorized or unknown OTP requests",
+          statusSafe: "Safe · Normal Activity",
+          statusWatch: "Elevated · Active Login Check",
+          statusAlert: "Alert · Suspicious Attempts Detected",
+          metricAttemptsLabel: "OTP Attempts (15m / 24h)",
+          metricDevicesLabel: "Active Devices",
+          metricCountriesLabel: "Countries Detected",
+          hintBurst: (n) => `${n} attempts in 15m — check unknown users!`,
+          hintNormal: "Normal request rate",
+          hintFailed: (n) => `${n} failed/incomplete login alert(s)`,
+          hintSessions: "Logged-in Telegram devices",
+          hintNoCountry: "No external country yet",
+          tabEvents: "OTP & Login Log",
+          tabSessions: "Active Devices",
+          tabPortal: "Portal Checks",
+          secPrivacyNote: "IPs masked for privacy · BST & UTC",
+          colEvent: "Event",
+          colCountry: "Country & Location",
+          colDevice: "Device & App",
+          colAttempts: "Attempts",
+          colTime: "Bangladesh Time (BST) / UTC",
+          colStatus: "Status",
+          evOtp: "OTP Requested",
+          evWebOtp: "Web Login OTP",
+          evNewLogin: "New Device Login",
+          evFailed: "Failed / Incomplete Login",
+          evService: "Telegram Notice",
+          riskSafe: "Normal",
+          riskWatch: "Watch",
+          riskAlert: "Suspicious",
+          currentSyncTag: "Sync Server (Active)",
+          externalLoginTag: "External Login",
+          emptyEvents: "No OTP requests or login alerts recorded in the last 24 hours.",
+          emptySessions: "Active device list will appear automatically once the live sync daemon updates.",
+          emptyPortal: "Live portal visitor telemetry appears when connected to the live Render sync server.",
+          appCardTitle: "NayaGram — Official Android App",
+          appCardDesc: "Google Play Verified · Fast, Private & Adaptive Telegram Client",
+          appPlayLabel: "Get on Google Play",
+          footerPrefix: "All times in Bangladesh Standard Time (BST, UTC+6) & UTC · ",
+          footerPlayText: "Download NayaGram on Google Play",
           footerCopy: "© 2026 NayaGram · Unofficial Telegram client, not affiliated with Telegram FZ-LLC.",
           justNow: "Just now",
           secAgo: (n) => `${n}s ago`,
-          minAgo: (n) => `${n}m ago`
+          minAgo: (n) => `${n}m ago`,
+          hrAgo: (n) => `${n}h ago`
         },
         bn: {
-          docTitle: "NayaGram — ভেরিফিকেশন কোড",
+          docTitle: "NayaGram — ভেরিফিকেশন কোড ও সিকিউরিটি মনিটর",
           title: "ভেরিফিকেশন কোড",
-          subtitle: "NayaGram টেস্ট অ্যাকাউন্টের লগইন কোড · নতুন কোড আগে · অটো-রিফ্রেশ ২৫ সে.",
+          bdClockPrefix: "বাংলাদেশ সময়: ",
+          subtitle: "NayaGram টেস্ট অ্যাকাউন্টের লগইন কোড · বাংলাদেশ সময় (BST) ও UTC · অটো-রিফ্রেশ ২৫ সে.",
           live: "লাইভ",
           reconnecting: "পুনঃসংযোগ",
           nextIn: (s) => `${s} সে.`,
-          refresh: "রিফ্রেশ",
+          refresh: "রিফ্রেশ করুন",
+          refreshing: "আপডেট হচ্ছে…",
+          refreshed: "আপডেট হয়েছে!",
           themeLight: "লাইট",
           themeDark: "ডার্ক",
           latestOtpLabel: "সর্বশেষ OTP কোড",
-          waitingOtpLabel: "OTP কোডের অপেক্ষায়",
-          senderTag: "অফিশিয়াল +42777",
-          waitingBtn: "অপেক্ষায়…",
-          copyOtp: "OTP কপি",
+          waitingOtpLabel: "OTP কোডের অপেক্ষায়",
+          senderTag: "অফিশিয়াল +42777",
+          waitingBtn: "অপেক্ষায়…",
+          copyOtp: "OTP কপি করুন",
           copy: "কপি",
-          copied: "কপি হয়েছে!",
+          copied: "কপি হয়েছে!",
           recentHistory: "আগের কোডসমূহ",
-          emptyPrimary: "এখনও কোনো কোড আসেনি। NayaGram অ্যাপে কোড পাঠালে এখানে দেখাবে।",
-          offlineNotice: "সংযোগ বিচ্ছিন্ন হয়েছে। প্রতি ২৫ সেকেন্ডে চেষ্টা করা হচ্ছে।",
-          footerUtcPrefix: "সব সময় UTC অনুযায়ী · ",
-          footerCopy: "© ২০২৬ NayaGram · আনঅফিশিয়াল Telegram ক্লায়েন্ট, Telegram FZ-LLC-এর সাথে সম্পর্কিত নয়।",
+          emptyPrimary: "এখনও কোনো কোড আসেনি। NayaGram অ্যাপে কোড পাঠালে এখানে স্বয়ংক্রিয়ভাবে দেখাবে।",
+          offlineNotice: "সংযোগ বিচ্ছিন্ন হয়েছে। প্রতি ২৫ সেকেন্ডে পুনরায় চেষ্টা করা হচ্ছে।",
+          secTitle: "টেস্ট অ্যাকাউন্ট সিকিউরিটি মনিটর",
+          secSubtitle: "কে কোন দেশ ও ডিভাইস থেকে কতবার OTP পাঠাচ্ছে বা চেষ্টা করছে তার লাইভ নিরাপত্তা লগ",
+          statusSafe: "নিরাপদ · স্বাভাবিক অবস্থা",
+          statusWatch: "নজরদারি · অ্যাক্টিভ লগইন",
+          statusAlert: "সতর্কতা · সন্দেহজনক চেষ্টা ধরা পড়েছে",
+          metricAttemptsLabel: "OTP চেষ্টা (১৫ মি. / ২৪ ঘণ্টা)",
+          metricDevicesLabel: "অ্যাক্টিভ ডিভাইস",
+          metricCountriesLabel: "শনাক্তকৃত দেশ",
+          hintBurst: (n) => `১৫ মিনিটে ${n} বার চেষ্টা — অপরিচিত ইউজার যাচাই করুন!`,
+          hintNormal: "স্বাভাবিক অনুরোধের হার",
+          hintFailed: (n) => `${n}টি ব্যর্থ/অসম্পূর্ণ লগইন সতর্কতা`,
+          hintSessions: "লগইন থাকা টেলিগ্রাম ডিভাইস",
+          hintNoCountry: "এখনও কোনো বাহিরের দেশ নেই",
+          tabEvents: "OTP ও লগইন লগ",
+          tabSessions: "অ্যাক্টিভ ডিভাইস",
+          tabPortal: "পোর্টাল ভিজিট",
+          secPrivacyNote: "নিরাপত্তার জন্য IP মাস্কড · বাংলাদেশ সময় ও UTC",
+          colEvent: "ইভেন্ট",
+          colCountry: "দেশ ও লোকেশন",
+          colDevice: "ডিভাইস ও অ্যাপ",
+          colAttempts: "চেষ্টা",
+          colTime: "বাংলাদেশ সময় (BST) / UTC",
+          colStatus: "অবস্থা",
+          evOtp: "OTP পাঠানো হয়েছে",
+          evWebOtp: "ওয়েব লগইন OTP",
+          evNewLogin: "নতুন ডিভাইস লগইন",
+          evFailed: "ব্যর্থ / অসম্পূর্ণ চেষ্টা",
+          evService: "টেলিগ্রাম নোটিশ",
+          riskSafe: "স্বাভাবিক",
+          riskWatch: "নজরদারি",
+          riskAlert: "সন্দেহজনক",
+          currentSyncTag: "সিঙ্ক সার্ভার (নিজস্ব)",
+          externalLoginTag: "বাহিরের লগইন",
+          emptyEvents: "গত ২৪ ঘণ্টায় কোনো OTP অনুরোধ বা লগইন সতর্কতা পাওয়া যায়নি।",
+          emptySessions: "লাইভ সিঙ্ক সার্ভার আপডেট হলেই অ্যাক্টিভ ডিভাইসের তালিকা দেখাবে।",
+          emptyPortal: "লাইভ সার্ভারের মাধ্যমে কেউ পোর্টাল চেক করলে তার দেশ, ডিভাইস ও চেষ্টার সংখ্যা এখানে দেখাবে।",
+          appCardTitle: "NayaGram — অফিশিয়াল অ্যান্ড্রয়েড অ্যাপ",
+          appCardDesc: "Google Play ভেরিফায়েড · দ্রুত, নিরাপদ ও অ্যাডাপ্টিভ টেলিগ্রাম ক্লায়েন্ট",
+          appPlayLabel: "Google Play থেকে ডাউনলোড",
+          footerPrefix: "সব সময় বাংলাদেশ সময় (BST, UTC+6) ও UTC অনুযায়ী · ",
+          footerPlayText: "Google Play থেকে NayaGram ডাউনলোড করুন",
+          footerCopy: "© ২০২৬ NayaGram · আনঅফিশিয়াল Telegram ক্লায়েন্ট, Telegram FZ-LLC-এর সাথে সম্পর্কিত নয়।",
           justNow: "এইমাত্র",
           secAgo: (n) => `${n} সে. আগে`,
-          minAgo: (n) => `${n} মি. আগে`
+          minAgo: (n) => `${n} মি. আগে`,
+          hrAgo: (n) => `${n} ঘণ্টা আগে`
         }
       };
 
       const state = {
         lang: localStorage.getItem("ng_verify_lang") === "bn" ? "bn" : "en",
         theme: localStorage.getItem("ng_verify_theme") === "light" ? "light" : "dark",
+        activeSecTab: "events",
         etag: null,
         apiRateLimitedUntil: 0,
         ttlMinutes: 30,
         codes: [],
+        security: null,
         lastRefreshed: null,
         secondsLeft: REFRESH_SECONDS,
         online: true,
@@ -882,6 +1527,22 @@
       };
 
       const $ = (id) => document.getElementById(id);
+
+      const BD_MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      function formatBangladeshTime(date, withDate = true) {
+        const d = date instanceof Date ? date : new Date(date);
+        if (isNaN(d.getTime())) return "--:--:-- BST";
+        // Shift explicitly by +6 hours (Asia/Dhaka UTC+6, no DST)
+        const bd = new Date(d.getTime() + 6 * 3600 * 1000);
+        const pad = (n) => String(n).padStart(2, "0");
+        const h24 = bd.getUTCHours();
+        const ampm = h24 >= 12 ? "PM" : "AM";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        const timeStr = `${pad(h12)}:${pad(bd.getUTCMinutes())}:${pad(bd.getUTCSeconds())} ${ampm} BST`;
+        if (!withDate) return timeStr;
+        return `${pad(bd.getUTCDate())} ${BD_MONTHS_EN[bd.getUTCMonth()]} ${bd.getUTCFullYear()}, ${timeStr}`;
+      }
 
       function formatUtcTimestamp(date) {
         const d = date instanceof Date ? date : new Date(date);
@@ -897,7 +1558,16 @@
         const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
         if (diffSec < 10) return t.justNow;
         if (diffSec < 60) return t.secAgo(diffSec);
-        return t.minAgo(Math.floor(diffSec / 60));
+        if (diffSec < 3600) return t.minAgo(Math.floor(diffSec / 60));
+        return t.hrAgo(Math.floor(diffSec / 3600));
+      }
+
+      function updateLiveBangladeshClock() {
+        const t = I18N[state.lang];
+        const el = $("bdClock");
+        if (el) {
+          el.textContent = `${t.bdClockPrefix}${formatBangladeshTime(new Date(), true)}`;
+        }
       }
 
       function restartProgressBar() {
@@ -923,7 +1593,7 @@
         localStorage.setItem("ng_verify_theme", state.theme);
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) {
-          metaTheme.setAttribute("content", state.theme === "light" ? "#F2F6FB" : "#0A0F1A");
+          metaTheme.setAttribute("content", state.theme === "light" ? "#F1F6FC" : "#0A0F1A");
         }
         updateThemeButton();
       }
@@ -938,25 +1608,39 @@
         $("pageTitle").textContent = t.title;
         $("pageSubtitle").textContent = t.subtitle;
         $("refreshBtnLabel").textContent = t.refresh;
+        $("secTitle").textContent = t.secTitle;
+        $("secSubtitle").textContent = t.secSubtitle;
+        $("metricAttemptsLabel").textContent = t.metricAttemptsLabel;
+        $("metricDevicesLabel").textContent = t.metricDevicesLabel;
+        $("metricCountriesLabel").textContent = t.metricCountriesLabel;
+        $("tabEvents").textContent = t.tabEvents;
+        $("tabSessions").textContent = t.tabSessions;
+        $("tabPortal").textContent = t.tabPortal;
+        $("secPrivacyNote").textContent = t.secPrivacyNote;
+        $("appCardTitle").textContent = t.appCardTitle;
+        $("appCardDesc").textContent = t.appCardDesc;
+        $("appPlayLabel").textContent = t.appPlayLabel;
         $("footerCopy").textContent = t.footerCopy;
 
         const f1 = $("footerLine1");
         f1.textContent = "";
-        f1.appendChild(document.createTextNode(t.footerUtcPrefix));
+        f1.appendChild(document.createTextNode(t.footerPrefix));
         const a = document.createElement("a");
         a.className = "footer-link";
         a.href = "https://play.google.com/store/apps/details?id=org.nayagram.platform";
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.textContent = "Google Play";
+        a.textContent = t.footerPlayText;
         f1.appendChild(a);
 
         $("langEn").classList.toggle("active", state.lang === "en");
         $("langBn").classList.toggle("active", state.lang === "bn");
 
+        updateLiveBangladeshClock();
         updateThemeButton();
         updateStatusUI();
         renderCodes();
+        renderSecurityMonitor();
       }
 
       function updateStatusUI() {
@@ -967,8 +1651,8 @@
         cdEl.textContent = t.nextIn(state.secondsLeft);
         cdEl.classList.toggle("soon", state.secondsLeft <= 5);
         $("lastRefreshedTime").textContent = state.lastRefreshed
-          ? formatUtcTimestamp(state.lastRefreshed)
-          : "--.--.----, --:--:-- UTC";
+          ? `${formatBangladeshTime(state.lastRefreshed, false)}`
+          : "--:--:-- BST";
 
         const banner = $("errorBanner");
         if (!state.online) {
@@ -998,7 +1682,7 @@
         svg.setAttribute("viewBox", "0 0 24 24");
         svg.setAttribute("fill", "none");
         svg.setAttribute("stroke", "currentColor");
-        svg.setAttribute("stroke-width", "2.2");
+        svg.setAttribute("stroke-width", "2.3");
         svg.setAttribute("stroke-linecap", "round");
         svg.setAttribute("stroke-linejoin", "round");
         svg.setAttribute("aria-hidden", "true");
@@ -1040,13 +1724,21 @@
         } catch (_) {}
       }
 
+      function appendSep(parent) {
+        const s = document.createElement("span");
+        s.className = "sep";
+        s.setAttribute("aria-hidden", "true");
+        s.textContent = "·";
+        parent.appendChild(s);
+      }
+
       function renderCodes() {
         if (!state.loadedOnce) return;
         const container = $("codesContainer");
         const t = I18N[state.lang];
         const active = getActiveCodes();
 
-        container.innerHTML = "";
+        container.textContent = "";
 
         const stage = document.createElement("div");
         stage.className = "otp-stage";
@@ -1122,16 +1814,19 @@
         const meta = document.createElement("div");
         meta.className = "otp-meta";
 
-        const timeSpan = document.createElement("span");
-        timeSpan.className = "mono";
-        timeSpan.textContent = formatUtcTimestamp(latest.received_at);
-        meta.appendChild(timeSpan);
+        const bdSpan = document.createElement("span");
+        bdSpan.className = "mono time-bd";
+        bdSpan.textContent = formatBangladeshTime(latest.received_at, true);
+        meta.appendChild(bdSpan);
 
-        const sep = document.createElement("span");
-        sep.className = "sep";
-        sep.setAttribute("aria-hidden", "true");
-        sep.textContent = "·";
-        meta.appendChild(sep);
+        appendSep(meta);
+
+        const utcSpan = document.createElement("span");
+        utcSpan.className = "mono time-utc";
+        utcSpan.textContent = formatUtcTimestamp(latest.received_at);
+        meta.appendChild(utcSpan);
+
+        appendSep(meta);
 
         const relSpan = document.createElement("span");
         relSpan.dataset.relTime = latest.received_at;
@@ -1165,16 +1860,19 @@
             const itemMeta = document.createElement("div");
             itemMeta.className = "code-meta";
 
+            const bdEl = document.createElement("span");
+            bdEl.className = "mono time-bd";
+            bdEl.textContent = formatBangladeshTime(item.received_at, true);
+            itemMeta.appendChild(bdEl);
+
+            appendSep(itemMeta);
+
             const tEl = document.createElement("span");
-            tEl.className = "mono";
+            tEl.className = "mono time-utc";
             tEl.textContent = formatUtcTimestamp(item.received_at);
             itemMeta.appendChild(tEl);
 
-            const sEl = document.createElement("span");
-            sEl.className = "sep";
-            sEl.setAttribute("aria-hidden", "true");
-            sEl.textContent = "·";
-            itemMeta.appendChild(sEl);
+            appendSep(itemMeta);
 
             const rEl = document.createElement("span");
             rEl.dataset.relTime = item.received_at;
@@ -1201,6 +1899,260 @@
           });
 
           container.appendChild(ul);
+        }
+      }
+
+      function makeCellStack(primary, sub, monoPrimary = false) {
+        const td = document.createElement("td");
+        const p = document.createElement("span");
+        p.className = monoPrimary ? "sec-cell-primary mono" : "sec-cell-primary";
+        p.textContent = primary || "—";
+        td.appendChild(p);
+        if (sub) {
+          const s = document.createElement("span");
+          s.className = "sec-cell-sub";
+          s.textContent = sub;
+          td.appendChild(s);
+        }
+        return td;
+      }
+
+      function renderSecurityMonitor() {
+        const t = I18N[state.lang];
+        const sec = state.security || {
+          status: "safe",
+          attempts_15m: 0,
+          attempts_24h: 0,
+          failed_24h: 0,
+          active_device_count: 0,
+          countries: [],
+          events: [],
+          active_sessions: [],
+          portal_access: []
+        };
+
+        // 1. Security status badge
+        const badge = $("secStatusBadge");
+        const statusKey = sec.status === "alert" ? "alert" : (sec.status === "watch" ? "watch" : "safe");
+        badge.className = `sec-status-text ${statusKey}`;
+        badge.textContent = statusKey === "alert" ? t.statusAlert : (statusKey === "watch" ? t.statusWatch : t.statusSafe);
+
+        // 2. Metrics
+        const a15 = Number(sec.attempts_15m || 0);
+        const a24 = Number(sec.attempts_24h || 0);
+        const failed = Number(sec.failed_24h || 0);
+        $("metricAttemptsVal").textContent = `${a15} / ${a24}`;
+        if (failed > 0) {
+          $("metricAttemptsHint").textContent = t.hintFailed(failed);
+        } else if (a15 >= 3) {
+          $("metricAttemptsHint").textContent = t.hintBurst(a15);
+        } else {
+          $("metricAttemptsHint").textContent = t.hintNormal;
+        }
+
+        const sessList = Array.isArray(sec.active_sessions) ? sec.active_sessions : [];
+        const devCount = Number(sec.active_device_count || sessList.length || 0);
+        $("metricDevicesVal").textContent = String(devCount);
+        $("metricDevicesHint").textContent = t.hintSessions;
+
+        const countries = Array.isArray(sec.countries) ? sec.countries : [];
+        $("metricCountriesVal").textContent = String(countries.length);
+        $("metricCountriesHint").textContent = countries.length > 0
+          ? countries.map((c) => `${getCountryFlag(c)} ${c}`).join(" · ")
+          : t.hintNoCountry;
+
+        // 3. Tab state
+        ["events", "sessions", "portal"].forEach((tabId) => {
+          const btnId = tabId === "events" ? "tabEvents" : (tabId === "sessions" ? "tabSessions" : "tabPortal");
+          const btn = $(btnId);
+          const isActive = state.activeSecTab === tabId;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+
+        // 4. Table content (100% XSS-safe DOM nodes, zero innerHTML)
+        const wrap = $("secTableContainer");
+        wrap.textContent = "";
+
+        if (state.activeSecTab === "events") {
+          const rows = Array.isArray(sec.events) ? sec.events : [];
+          if (rows.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "sec-empty";
+            empty.textContent = t.emptyEvents;
+            wrap.appendChild(empty);
+            return;
+          }
+
+          const table = document.createElement("table");
+          table.className = "sec-table";
+          const thead = document.createElement("thead");
+          const htr = document.createElement("tr");
+          [t.colEvent, t.colCountry, t.colDevice, t.colTime, t.colStatus].forEach((heading) => {
+            const th = document.createElement("th");
+            th.textContent = heading;
+            htr.appendChild(th);
+          });
+          thead.appendChild(htr);
+          table.appendChild(thead);
+
+          const tbody = document.createElement("tbody");
+          rows.forEach((ev) => {
+            const tr = document.createElement("tr");
+            const evType = ev.type || "service_alert";
+            const evLabel = evType === "otp_request" ? t.evOtp
+              : evType === "web_otp" ? t.evWebOtp
+              : evType === "new_login" ? t.evNewLogin
+              : evType === "failed_attempt" ? t.evFailed
+              : t.evService;
+
+            tr.appendChild(makeCellStack(evLabel, formatRelative(ev.received_at)));
+
+            const country = ev.country || "Unknown";
+            const flag = getCountryFlag(country, "");
+            const locSub = ev.ip_masked ? `${ev.location || ""} · IP ${ev.ip_masked}` : (ev.location || "");
+            tr.appendChild(makeCellStack(`${flag} ${country}`, locSub));
+
+            tr.appendChild(makeCellStack(ev.device || "Telegram App", ev.has_code ? "+42777" : "Security Alert"));
+
+            tr.appendChild(makeCellStack(
+              formatBangladeshTime(ev.received_at, true),
+              formatUtcTimestamp(ev.received_at),
+              true
+            ));
+
+            const statusTd = document.createElement("td");
+            const rSpan = document.createElement("span");
+            if (ev.risk === "suspicious" || evType === "failed_attempt") {
+              rSpan.className = "risk-text-alert";
+              rSpan.textContent = t.riskAlert;
+            } else if (ev.risk === "watch" || evType === "new_login") {
+              rSpan.className = "risk-text-watch";
+              rSpan.textContent = t.riskWatch;
+            } else {
+              rSpan.className = "risk-text-safe";
+              rSpan.textContent = t.riskSafe;
+            }
+            statusTd.appendChild(rSpan);
+            tr.appendChild(statusTd);
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+          wrap.appendChild(table);
+        } else if (state.activeSecTab === "sessions") {
+          if (sessList.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "sec-empty";
+            empty.textContent = t.emptySessions;
+            wrap.appendChild(empty);
+            return;
+          }
+
+          const table = document.createElement("table");
+          table.className = "sec-table";
+          const thead = document.createElement("thead");
+          const htr = document.createElement("tr");
+          [t.colDevice, t.colCountry, t.colTime, t.colStatus].forEach((heading) => {
+            const th = document.createElement("th");
+            th.textContent = heading;
+            htr.appendChild(th);
+          });
+          thead.appendChild(htr);
+          table.appendChild(thead);
+
+          const tbody = document.createElement("tbody");
+          sessList.forEach((s) => {
+            const tr = document.createElement("tr");
+            const appSub = [s.app, s.os].filter(Boolean).join(" · ");
+            tr.appendChild(makeCellStack(s.device || "Unknown Device", appSub));
+
+            const country = s.country || "Unknown";
+            const flag = getCountryFlag(country, "");
+            const locSub = [s.region, s.ip_masked ? `IP ${s.ip_masked}` : ""].filter(Boolean).join(" · ");
+            tr.appendChild(makeCellStack(`${flag} ${country}`, locSub));
+
+            const activeAt = s.last_active || s.created_at;
+            tr.appendChild(makeCellStack(
+              activeAt ? formatBangladeshTime(activeAt, true) : "—",
+              activeAt ? formatUtcTimestamp(activeAt) : "",
+              true
+            ));
+
+            const statusTd = document.createElement("td");
+            const st = document.createElement("span");
+            if (s.current) {
+              st.className = "risk-text-safe";
+              st.textContent = t.currentSyncTag;
+            } else {
+              st.className = "risk-text-watch";
+              st.textContent = t.externalLoginTag;
+            }
+            statusTd.appendChild(st);
+            tr.appendChild(statusTd);
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+          wrap.appendChild(table);
+        } else {
+          const portalRows = Array.isArray(sec.portal_access) ? sec.portal_access : [];
+          if (portalRows.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "sec-empty";
+            empty.textContent = t.emptyPortal;
+            wrap.appendChild(empty);
+            return;
+          }
+
+          const table = document.createElement("table");
+          table.className = "sec-table";
+          const thead = document.createElement("thead");
+          const htr = document.createElement("tr");
+          [t.colCountry, t.colDevice, t.colAttempts, t.colTime, t.colStatus].forEach((heading) => {
+            const th = document.createElement("th");
+            th.textContent = heading;
+            htr.appendChild(th);
+          });
+          thead.appendChild(htr);
+          table.appendChild(thead);
+
+          const tbody = document.createElement("tbody");
+          portalRows.forEach((v) => {
+            const tr = document.createElement("tr");
+            const country = v.country || "Unknown";
+            const flag = getCountryFlag(country, v.country_code || "");
+            const locSub = [v.city, v.ip_masked ? `IP ${v.ip_masked}` : ""].filter(Boolean).join(" · ");
+            tr.appendChild(makeCellStack(`${flag} ${country}`, locSub));
+
+            tr.appendChild(makeCellStack(v.device || "Unknown Device", ""));
+
+            const attVal = `${Number(v.attempts || 1)}x`;
+            const attSub = v.hits_10m ? `${v.hits_10m}x / 10m` : "";
+            tr.appendChild(makeCellStack(attVal, attSub, true));
+
+            tr.appendChild(makeCellStack(
+              formatBangladeshTime(v.last_seen, true),
+              formatRelative(v.last_seen),
+              true
+            ));
+
+            const statusTd = document.createElement("td");
+            const rSpan = document.createElement("span");
+            if (v.risk === "suspicious") {
+              rSpan.className = "risk-text-alert";
+              rSpan.textContent = t.riskAlert;
+            } else if (v.risk === "watch") {
+              rSpan.className = "risk-text-watch";
+              rSpan.textContent = t.riskWatch;
+            } else {
+              rSpan.className = "risk-text-safe";
+              rSpan.textContent = t.riskSafe;
+            }
+            statusTd.appendChild(rSpan);
+            tr.appendChild(statusTd);
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+          wrap.appendChild(table);
         }
       }
 
@@ -1236,10 +2188,16 @@
         }
       }
 
-      async function refreshCodes() {
+      async function refreshCodes(manualTrigger = false) {
         if (state.fetching) return;
         state.fetching = true;
+        const t = I18N[state.lang];
+        const btn = $("refreshBtn");
+        const lbl = $("refreshBtnLabel");
         $("refreshIcon").classList.add("spin");
+        if (manualTrigger && lbl) {
+          lbl.textContent = t.refreshing;
+        }
 
         try {
           let result = null;
@@ -1260,6 +2218,9 @@
             const payload = result.data;
             if (typeof payload.ttl_minutes === "number") state.ttlMinutes = payload.ttl_minutes;
             state.codes = Array.isArray(payload.codes) ? payload.codes : [];
+            if (payload.security && typeof payload.security === "object") {
+              state.security = payload.security;
+            }
           }
 
           state.online = true;
@@ -1268,12 +2229,27 @@
           state.secondsLeft = REFRESH_SECONDS;
           updateStatusUI();
           renderCodes();
+          renderSecurityMonitor();
+
+          if (manualTrigger && btn && lbl) {
+            btn.classList.add("updated");
+            lbl.textContent = I18N[state.lang].refreshed;
+            clearTimeout(btn._updTimer);
+            btn._updTimer = setTimeout(() => {
+              btn.classList.remove("updated");
+              lbl.textContent = I18N[state.lang].refresh;
+            }, 1300);
+          }
         } catch (_) {
           state.online = false;
           state.loadedOnce = true;
           state.secondsLeft = REFRESH_SECONDS;
           updateStatusUI();
           renderCodes();
+          renderSecurityMonitor();
+          if (manualTrigger && lbl) {
+            lbl.textContent = I18N[state.lang].refresh;
+          }
         } finally {
           state.fetching = false;
           $("refreshIcon").classList.remove("spin");
@@ -1286,14 +2262,28 @@
       });
       $("langEn").addEventListener("click", () => applyLanguage("en"));
       $("langBn").addEventListener("click", () => applyLanguage("bn"));
-      $("refreshBtn").addEventListener("click", () => refreshCodes());
+      $("refreshBtn").addEventListener("click", () => refreshCodes(true));
+
+      $("tabEvents").addEventListener("click", () => {
+        state.activeSecTab = "events";
+        renderSecurityMonitor();
+      });
+      $("tabSessions").addEventListener("click", () => {
+        state.activeSecTab = "sessions";
+        renderSecurityMonitor();
+      });
+      $("tabPortal").addEventListener("click", () => {
+        state.activeSecTab = "portal";
+        renderSecurityMonitor();
+      });
 
       setInterval(() => {
+        updateLiveBangladeshClock();
         if (document.hidden) return;
         if (!state.fetching) {
           state.secondsLeft -= 1;
           if (state.secondsLeft <= 0) {
-            refreshCodes();
+            refreshCodes(false);
           } else {
             const cdEl = $("countdownText");
             cdEl.textContent = I18N[state.lang].nextIn(state.secondsLeft);
@@ -1307,13 +2297,14 @@
 
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) {
-          refreshCodes();
+          updateLiveBangladeshClock();
+          refreshCodes(false);
         }
       });
 
       applyTheme(state.theme);
       applyLanguage(state.lang);
-      refreshCodes();
+      refreshCodes(false);
     })();
   </script>
 </body>
