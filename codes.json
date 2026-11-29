@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-11-29T06:10:17Z",
+  "updated_at": "2026-11-29T06:10:31Z",
   "codes": [
     {
       "id": "tg_12112",
@@ -20,11 +20,10 @@
     "attempts_24h": 1,
     "failed_24h": 0,
     "new_logins_24h": 0,
-    "active_device_count": 4,
+    "active_device_count": 3,
     "countries": [
       "Singapore, Singapore",
-      "Gaibandha, Bangladesh",
-      "Bangladesh"
+      "Gaibandha, Bangladesh"
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
@@ -45,26 +44,26 @@
       {
         "hash_id": "5feceb66ff",
         "device": "PC 64bit",
-        "os": "Android 7.0.0",
+        "os": "Android 6.8.0",
         "app": "GramTeam 1.46.0",
         "country": "Singapore, Singapore",
         "region": "",
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-11-29T06:06:55Z"
+        "last_active": "2026-11-29T06:10:31Z"
       },
       {
-        "hash_id": "36afc04e3f",
+        "hash_id": "2ab31626ef",
         "device": "POCO POCO M2",
         "os": "Android 11 (30)",
-        "app": "NayaGram 4.26.88 NG",
+        "app": "FenixUz 1.4.1",
         "country": "Gaibandha, Bangladesh",
         "region": "",
         "ip_masked": "",
         "current": false,
-        "created_at": "2026-11-29T06:10:14Z",
-        "last_active": "2026-11-29T06:10:14Z"
+        "created_at": "2026-11-27T05:29:34Z",
+        "last_active": "2026-11-29T06:10:21Z"
       },
       {
         "hash_id": "336914d3e9",
@@ -77,34 +76,8 @@
         "current": false,
         "created_at": "2026-03-26T10:12:32Z",
         "last_active": "2026-11-29T06:09:49Z"
-      },
-      {
-        "hash_id": "2ab31626ef",
-        "device": "POCO POCO M2",
-        "os": "Android 11 (30)",
-        "app": "FenixUz 1.4.1",
-        "country": "Gaibandha, Bangladesh",
-        "region": "",
-        "ip_masked": "",
-        "current": false,
-        "created_at": "2026-11-27T05:29:34Z",
-        "last_active": "2026-11-29T05:59:21Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_dc560e6dbf23",
-        "country": "Bangladesh",
-        "country_code": "BD",
-        "city": "Gaibandha",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "103.91.x.x",
-        "attempts": 6,
-        "hits_10m": 6,
-        "first_seen": "2026-11-29T06:08:06Z",
-        "last_seen": "2026-11-29T06:10:04Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
