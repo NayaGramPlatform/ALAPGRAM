@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-11-29T08:56:56Z",
+  "updated_at": "2026-11-29T08:57:22Z",
   "codes": [
     {
       "id": "tg_12120",
@@ -20,16 +20,27 @@
     "attempts_24h": 3,
     "failed_24h": 0,
     "new_logins_24h": 0,
-    "active_device_count": 3,
+    "active_device_count": 4,
     "nayagram_app": {
-      "logged_in": false,
-      "session_count": 0,
-      "devices": []
+      "logged_in": true,
+      "session_count": 1,
+      "devices": [
+        {
+          "device": "POCO POCO M2",
+          "os": "Android 11 (30)",
+          "app": "NayaGram 4.26.90 NG",
+          "app_name": "NayaGram",
+          "app_version": "4.26.90 NG",
+          "version_code": "",
+          "country": "Gaibandha, Bangladesh",
+          "last_active": "2026-11-29T08:57:08Z",
+          "created_at": "2026-11-29T08:57:08Z"
+        }
+      ]
     },
     "countries": [
-      "Singapore, Singapore",
       "Gaibandha, Bangladesh",
-      "Bangladesh"
+      "Singapore, Singapore"
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
@@ -70,9 +81,26 @@
     ],
     "active_sessions": [
       {
+        "hash_id": "36afc04e3f",
+        "device": "POCO POCO M2",
+        "os": "Android 11 (30)",
+        "app": "NayaGram 4.26.90 NG",
+        "app_name": "NayaGram",
+        "app_version": "4.26.90 NG",
+        "version_code": "",
+        "client_type": "nayagram_app",
+        "is_nayagram_app": true,
+        "country": "Gaibandha, Bangladesh",
+        "region": "",
+        "ip_masked": "",
+        "current": false,
+        "created_at": "2026-11-29T08:57:08Z",
+        "last_active": "2026-11-29T08:57:08Z"
+      },
+      {
         "hash_id": "5feceb66ff",
         "device": "PC 64bit",
-        "os": "Android 6.8.0",
+        "os": "Android 7.0.0",
         "app": "GramTeam 1.46.0",
         "app_name": "GramTeam",
         "app_version": "1.46.0",
@@ -84,7 +112,7 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-11-29T08:47:31Z"
+        "last_active": "2026-11-29T08:57:22Z"
       },
       {
         "hash_id": "2ab31626ef",
@@ -101,7 +129,7 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-11-29T08:02:31Z",
-        "last_active": "2026-11-29T08:51:53Z"
+        "last_active": "2026-11-29T08:56:59Z"
       },
       {
         "hash_id": "336914d3e9",
@@ -121,20 +149,6 @@
         "last_active": "2026-11-29T08:41:45Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_dc560e6dbf23",
-        "country": "Bangladesh",
-        "country_code": "BD",
-        "city": "Gaibandha",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "103.91.x.x",
-        "attempts": 3,
-        "hits_10m": 3,
-        "first_seen": "2026-11-29T08:55:10Z",
-        "last_seen": "2026-11-29T08:55:57Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
