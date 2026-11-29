@@ -224,7 +224,7 @@
     }
 
 
-    /* Luminous Floating White Starfield Canvas (Dark Mode Only) */
+    /* Luminous Floating White Starfield Canvases (Dark Mode Only) */
     .starfield-canvas {
       position: fixed;
       inset: 0;
@@ -233,19 +233,31 @@
       z-index: 0;
       pointer-events: none;
       opacity: 1;
-      transition: opacity 480ms ease;
+      transition: opacity 420ms ease;
     }
 
-    html[data-theme="light"] .starfield-canvas {
+    .sparkle-front-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 420ms ease;
+    }
+
+    html[data-theme="light"] .starfield-canvas,
+    html[data-theme="light"] .sparkle-front-canvas {
       opacity: 0;
     }
 
     html[data-theme="dark"] .panel,
     html[data-theme="dark"] .dash-launcher,
     html[data-theme="dark"] .app-banner {
-      background: rgba(15, 24, 42, 0.84);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(12, 21, 38, 0.74);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
     }
 
     html[data-theme="dark"] .bd-clock-badge,
@@ -1109,8 +1121,10 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      overflow-y: auto;
+      padding: 14px;
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
     }
 
     .modal-backdrop.open {
@@ -1123,10 +1137,11 @@
     .dash-modal {
       width: 100%;
       max-width: 780px;
-      max-height: 91vh;
+      max-height: calc(100vh - 28px);
+      max-height: calc(100dvh - 28px);
       background: var(--surface);
       border: 1.5px solid var(--border-strong);
-      border-radius: 24px;
+      border-radius: 22px;
       box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.72);
       display: flex;
       flex-direction: column;
@@ -1135,19 +1150,26 @@
     }
 
     @keyframes modalRise {
-      from { opacity: 0; transform: translateY(24px) scale(0.975); }
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .dash-header {
-      padding: 18px 22px;
+      padding: 16px 20px 14px;
       border-bottom: 1px solid var(--border);
       background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .dash-head-top {
+      display: flex;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
+      width: 100%;
     }
 
     .dash-head-left {
@@ -1155,7 +1177,7 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
-      flex: 1 1 240px;
+      flex: 1 1 auto;
     }
 
     .dash-shield-badge {
@@ -1170,7 +1192,7 @@
       box-shadow: 0 8px 20px -6px var(--accent-shadow);
     }
 
-    .dash-title { margin: 0; font-size: 18.5px; font-weight: 800; color: var(--accent-bright); background: var(--title-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2; }
+    .dash-title { margin: 0; padding: 2px 0; font-size: 19px; font-weight: 800; color: var(--accent-bright); background: var(--title-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.35; }
     .dash-sub { margin: 3px 0 0; font-size: 13px; font-weight: 800; color: var(--text-muted); }
 
     .dash-head-actions {
@@ -1766,10 +1788,11 @@
       .otp-digits { text-align: center; }
       .copy-btn { width: 100%; }
       .kpi-grid { grid-template-columns: 1fr; }
-      .modal-backdrop { padding: 10px; align-items: flex-end; }
-      .dash-modal { max-height: 90vh; border-radius: 20px; }
-      .settings-modal { max-height: 85vh; border-radius: 20px; }
-      .dash-header, .dash-body { padding-left: 15px; padding-right: 15px; }
+      .modal-backdrop { padding: 10px; align-items: center; }
+      .dash-modal { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); border-radius: 20px; }
+      .settings-modal { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); border-radius: 20px; }
+      .dash-header { padding: 14px 15px 12px; gap: 10px; }
+      .dash-body { padding: 14px 15px 18px; }
       .row-right { align-items: flex-start; width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--border); }
       .play-cta { width: 100%; }
       .theme-label-text { display: none; }
@@ -1778,6 +1801,7 @@
 </head>
 <body>
   <canvas id="starfieldCanvas" class="starfield-canvas" aria-hidden="true"></canvas>
+  <canvas id="sparkleFrontCanvas" class="sparkle-front-canvas" aria-hidden="true"></canvas>
   <div class="container">
     <header class="topbar">
       <div class="brand">
@@ -1942,17 +1966,26 @@
   <div id="secModalBackdrop" class="modal-backdrop" role="presentation" aria-hidden="true">
     <div id="secModal" class="dash-modal" role="dialog" aria-modal="true" aria-labelledby="secTitle">
       <div class="dash-header">
-        <div class="dash-head-left">
-          <div class="dash-shield-badge" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              <path d="M9 12l2 2 4-4"></path>
+        <div class="dash-head-top">
+          <div class="dash-head-left">
+            <div class="dash-shield-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <div style="min-width:0;flex:1;">
+              <h2 id="secTitle" class="dash-title">Security Dashboard</h2>
+              <p id="secSubtitle" class="dash-sub">Real Telegram sessions, exact app versions &amp; live country flags</p>
+            </div>
+          </div>
+
+          <button id="closeDashBtn" class="dash-tool-btn close-btn" type="button" aria-label="Close dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
             </svg>
-          </div>
-          <div>
-            <h2 id="secTitle" class="dash-title">Security Dashboard</h2>
-            <p id="secSubtitle" class="dash-sub">Real Telegram sessions, exact app versions &amp; live country flags</p>
-          </div>
+          </button>
         </div>
 
         <div class="dash-head-actions">
@@ -1970,12 +2003,6 @@
               <polyline points="21 3 21 9 15 9"></polyline>
             </svg>
             <span id="dashRefreshLabel">Refresh</span>
-          </button>
-          <button id="closeDashBtn" class="dash-tool-btn close-btn" type="button" aria-label="Close dashboard">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18"></path>
-              <path d="m6 6 12 12"></path>
-            </svg>
           </button>
         </div>
       </div>
@@ -2800,6 +2827,7 @@
           transition.finished.finally(() => {
             root.classList.remove("vt-to-dark", "vt-to-light");
             themeAnimating = false;
+            if (typeof starEngine !== "undefined") starEngine.sync();
           });
           return;
         }
@@ -3885,32 +3913,40 @@
       });
 
 
-      // ==================== DARK MODE FLOATING WHITE STARFIELD ENGINE ====================
+      // ==================== DARK MODE LUMINOUS WHITE STARFIELD ENGINE ====================
       const starEngine = (() => {
-        const canvas = $("starfieldCanvas");
-        if (!canvas || !canvas.getContext) return { sync: () => {} };
-        const ctx = canvas.getContext("2d");
+        const bgCanvas = $("starfieldCanvas");
+        const fgCanvas = $("sparkleFrontCanvas");
+        if (!bgCanvas || !bgCanvas.getContext) return { sync: () => {} };
+        const bgCtx = bgCanvas.getContext("2d");
+        const fgCtx = fgCanvas && fgCanvas.getContext ? fgCanvas.getContext("2d") : null;
+
         let width = 0;
         let height = 0;
         let dpr = 1;
-        let stars = [];
+        let bgStars = [];
+        let fgSparkles = [];
         let rafId = null;
         let lastTs = 0;
 
-        function createStars(count) {
+        function makeStars(count, isForeground) {
           const list = [];
           for (let i = 0; i < count; i++) {
-            const isSparkle = i % 5 === 0; // 20% 4-point glowing white stars
-            const isBright = i % 7 === 0;
+            const isSparkle = isForeground ? (i % 2 === 0) : (i % 3 === 0);
+            const isLarge = isForeground ? (i % 4 === 0) : (i % 6 === 0);
             list.push({
-              x: Math.random() * width,
-              y: Math.random() * height,
-              r: isSparkle ? (1.6 + Math.random() * 1.9) : (0.75 + Math.random() * 1.45),
-              vx: (Math.random() - 0.5) * 9,
-              vy: -(6 + Math.random() * 14), // gently floating upward
+              x: Math.random() * Math.max(width, 360),
+              y: Math.random() * Math.max(height, 640),
+              r: isForeground
+                ? (isLarge ? (2.0 + Math.random() * 1.5) : (1.2 + Math.random() * 1.1))
+                : (isSparkle ? (1.8 + Math.random() * 2.1) : (0.95 + Math.random() * 1.7)),
+              vx: (Math.random() - 0.5) * (isForeground ? 22 : 16),
+              vy: -(isForeground ? (16 + Math.random() * 24) : (11 + Math.random() * 22)),
               phase: Math.random() * Math.PI * 2,
-              twinkleSpeed: 1.1 + Math.random() * 2.2,
-              baseAlpha: isBright ? (0.62 + Math.random() * 0.35) : (0.28 + Math.random() * 0.42),
+              twinkleSpeed: 1.6 + Math.random() * 2.8,
+              baseAlpha: isForeground
+                ? (0.48 + Math.random() * 0.42)
+                : (isLarge ? (0.78 + Math.random() * 0.22) : (0.50 + Math.random() * 0.44)),
               sparkle: isSparkle
             });
           }
@@ -3919,32 +3955,42 @@
 
         function resize() {
           dpr = Math.min(window.devicePixelRatio || 1, 2);
-          width = window.innerWidth;
-          height = window.innerHeight;
-          canvas.width = Math.floor(width * dpr);
-          canvas.height = Math.floor(height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          const count = Math.min(68, Math.max(36, Math.floor((width * height) / 14500)));
-          stars = createStars(count);
+          width = Math.max(window.innerWidth || 360, 320);
+          height = Math.max(window.innerHeight || 640, 480);
+
+          bgCanvas.width = Math.floor(width * dpr);
+          bgCanvas.height = Math.floor(height * dpr);
+          bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          if (fgCanvas && fgCtx) {
+            fgCanvas.width = Math.floor(width * dpr);
+            fgCanvas.height = Math.floor(height * dpr);
+            fgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          const bgCount = Math.min(130, Math.max(78, Math.floor((width * height) / 7200)));
+          const fgCount = Math.min(34, Math.max(20, Math.floor((width * height) / 26000)));
+          bgStars = makeStars(bgCount, false);
+          fgSparkles = makeStars(fgCount, true);
         }
 
-        function drawSparkleStar(x, y, size, alpha) {
+        function drawSparkleStar(ctx, x, y, size, alpha) {
           ctx.save();
           ctx.translate(x, y);
-          // Soft luminous white halo
-          const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, size * 3.1);
-          grad.addColorStop(0, `rgba(255, 255, 255, ${(alpha * 0.85).toFixed(3)})`);
-          grad.addColorStop(0.35, `rgba(224, 242, 254, ${(alpha * 0.32).toFixed(3)})`);
+
+          const haloR = size * 3.4;
+          const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, haloR);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 0.95).toFixed(3)})`);
+          grad.addColorStop(0.32, `rgba(224, 242, 254, ${(alpha * 0.44).toFixed(3)})`);
           grad.addColorStop(1, "rgba(255, 255, 255, 0)");
           ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(0, 0, size * 3.1, 0, Math.PI * 2);
+          ctx.arc(0, 0, haloR, 0, Math.PI * 2);
           ctx.fill();
 
-          // Crisp 4-point white star rays
-          const arm = size * 2.55;
-          const inner = size * 0.42;
-          ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha + 0.12).toFixed(3)})`;
+          const arm = size * 2.9;
+          const inner = size * 0.44;
+          ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha + 0.15).toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(0, -arm);
           ctx.quadraticCurveTo(inner, -inner, arm, 0);
@@ -3956,40 +4002,44 @@
           ctx.restore();
         }
 
-        function drawFrame(dtSec, timeSec) {
+        function drawLayer(ctx, list, dtSec, timeSec) {
           ctx.clearRect(0, 0, width, height);
-          for (let i = 0; i < stars.length; i++) {
-            const s = stars[i];
+          for (let i = 0; i < list.length; i++) {
+            const s = list[i];
             if (dtSec > 0) {
               s.x += s.vx * dtSec;
               s.y += s.vy * dtSec;
-              if (s.y < -14) { s.y = height + 14; s.x = Math.random() * width; }
-              if (s.x < -14) s.x = width + 14;
-              if (s.x > width + 14) s.x = -14;
+              if (s.y < -18) { s.y = height + 18; s.x = Math.random() * width; }
+              if (s.x < -18) s.x = width + 18;
+              if (s.x > width + 18) s.x = -18;
             }
-            const twinkle = 0.55 + 0.45 * Math.sin(timeSec * s.twinkleSpeed + s.phase);
-            const alpha = s.baseAlpha * twinkle;
+            const twinkle = 0.48 + 0.52 * Math.sin(timeSec * s.twinkleSpeed + s.phase);
+            const alpha = Math.min(1, s.baseAlpha * twinkle);
 
             if (s.sparkle) {
-              drawSparkleStar(s.x, s.y, s.r, alpha);
+              drawSparkleStar(ctx, s.x, s.y, s.r, alpha);
             } else {
-              // Glowing white floating dot
-              const glowR = s.r * 2.7;
+              const glowR = s.r * 3.1;
               const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, glowR);
               g.addColorStop(0, `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
-              g.addColorStop(0.45, `rgba(224, 242, 254, ${(alpha * 0.35).toFixed(3)})`);
+              g.addColorStop(0.42, `rgba(224, 242, 254, ${(alpha * 0.45).toFixed(3)})`);
               g.addColorStop(1, "rgba(255, 255, 255, 0)");
               ctx.fillStyle = g;
               ctx.beginPath();
               ctx.arc(s.x, s.y, glowR, 0, Math.PI * 2);
               ctx.fill();
 
-              ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha + 0.18).toFixed(3)})`;
+              ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha + 0.2).toFixed(3)})`;
               ctx.beginPath();
-              ctx.arc(s.x, s.y, s.r * 0.72, 0, Math.PI * 2);
+              ctx.arc(s.x, s.y, s.r * 0.78, 0, Math.PI * 2);
               ctx.fill();
             }
           }
+        }
+
+        function drawAll(dtSec, timeSec) {
+          drawLayer(bgCtx, bgStars, dtSec, timeSec);
+          if (fgCtx) drawLayer(fgCtx, fgSparkles, dtSec, timeSec);
         }
 
         function loop(ts) {
@@ -3997,9 +4047,9 @@
             rafId = null;
             return;
           }
-          const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+          const dt = lastTs ? Math.min(0.05, Math.max(0.008, (ts - lastTs) / 1000)) : 0.016;
           lastTs = ts;
-          drawFrame(dt, ts / 1000);
+          drawAll(dt, ts / 1000);
           rafId = requestAnimationFrame(loop);
         }
 
@@ -4008,10 +4058,11 @@
             if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
             return;
           }
-          if (!width || !height) resize();
+          if (!width || !height || bgStars.length === 0) resize();
+          // Always render an immediate luminous frame synchronously so stars NEVER disappear during View Transitions!
+          drawAll(0.016, performance.now() / 1000);
           if (!state.smoothMotion) {
             if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-            drawFrame(0, 1.2);
             return;
           }
           if (!rafId && !document.hidden) {
@@ -4025,9 +4076,16 @@
           clearTimeout(resizeTimer);
           resizeTimer = setTimeout(() => {
             resize();
-            if (state.theme === "dark" && !state.smoothMotion) drawFrame(0, 1.2);
-          }, 160);
+            sync();
+          }, 140);
         });
+
+        // Watchdog: ensure Dark Mode starfield is always running if visible
+        setInterval(() => {
+          if (state.theme === "dark" && state.smoothMotion && !document.hidden && !rafId) {
+            sync();
+          }
+        }, 2500);
 
         resize();
         return { sync };
