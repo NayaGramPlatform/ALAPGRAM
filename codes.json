@@ -2,16 +2,30 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-11-29T06:40:10Z",
+  "updated_at": "2026-11-29T06:40:27Z",
   "codes": [],
   "security": {
-    "status": "watch",
+    "status": "safe",
     "attempts_15m": 0,
     "attempts_1h": 1,
     "attempts_24h": 1,
     "failed_24h": 0,
     "new_logins_24h": 0,
     "active_device_count": 3,
+    "nayagram_app": {
+      "logged_in": true,
+      "session_count": 1,
+      "devices": [
+        {
+          "device": "POCO POCO M2",
+          "os": "Android 11 (30)",
+          "app": "NayaGram App (1.4.1)",
+          "country": "Gaibandha, Bangladesh",
+          "last_active": "2026-11-29T06:33:38Z",
+          "created_at": "2026-11-27T05:29:34Z"
+        }
+      ]
+    },
     "countries": [
       "Singapore, Singapore",
       "Gaibandha, Bangladesh"
@@ -35,20 +49,24 @@
       {
         "hash_id": "5feceb66ff",
         "device": "PC 64bit",
-        "os": "Android 7.0.0",
+        "os": "Android 6.8.0",
         "app": "GramTeam 1.46.0",
+        "client_type": "sync_server",
+        "is_nayagram_app": false,
         "country": "Singapore, Singapore",
         "region": "",
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-11-29T06:34:38Z"
+        "last_active": "2026-11-29T06:40:26Z"
       },
       {
         "hash_id": "2ab31626ef",
         "device": "POCO POCO M2",
         "os": "Android 11 (30)",
-        "app": "FenixUz 1.4.1",
+        "app": "NayaGram App (1.4.1)",
+        "client_type": "nayagram_app",
+        "is_nayagram_app": true,
         "country": "Gaibandha, Bangladesh",
         "region": "",
         "ip_masked": "",
@@ -61,6 +79,8 @@
         "device": "POCO POCO M2",
         "os": "Android 11 (30)",
         "app": "Telegram Android 13.3.1",
+        "client_type": "telegram_official",
+        "is_nayagram_app": false,
         "country": "Gaibandha, Bangladesh",
         "region": "",
         "ip_masked": "",
