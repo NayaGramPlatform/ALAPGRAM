@@ -228,7 +228,7 @@ def parse_777000_security_event(msg_id: int, raw_text: str, msg_dt: datetime.dat
         if "web login" in lower:
             device = "Telegram Web Browser"
         elif code:
-            device = "Telegram / NayaGram App"
+            device = "Telegram Service (+42777)"
         else:
             device = "Telegram Service"
 
@@ -447,7 +447,10 @@ def build_security_summary(
                 {
                     "device": s.get("device", "Unknown Device"),
                     "os": s.get("os", ""),
-                    "app": s.get("app", "NayaGram App"),
+                    "app": s.get("app", ""),
+                    "app_name": s.get("app_name", ""),
+                    "app_version": s.get("app_version", ""),
+                    "version_code": s.get("version_code", ""),
                     "country": s.get("country", "Unknown"),
                     "last_active": s.get("last_active", ""),
                     "created_at": s.get("created_at", ""),
@@ -642,45 +645,58 @@ async def fetch_777000_snapshot(client: TelegramClient, ttl_minutes: int) -> tup
     return codes, sec_events
 
 
-NAYAGRAM_APP_KEYWORDS = ("nayagram", "alapgram", "fenixuz")
+NAYAGRAM_EXPLICIT_NAMES = ("nayagram", "alapgram")
 TELEGRAM_OFFICIAL_API_IDS = {4, 5, 6, 8, 2040, 2496, 2834, 21724}
+NG_VERSION_RE = re.compile(r"\bNG\b", re.IGNORECASE)
+VERSION_CODE_RE = re.compile(r"\((\d{2,10})\)")
+
+
+def extract_version_code(app_ver: str) -> str:
+    """Extracts numeric version code in parentheses e.g. '4.26.90 NG (41122)' -> '41122'."""
+    if not app_ver:
+        return ""
+    m = VERSION_CODE_RE.search(app_ver)
+    return m.group(1) if m else ""
 
 
 def classify_session_client(app_name: str, app_ver: str, api_id: int, is_current: bool) -> tuple:
-    """Classifies a Telegram authorization into sync_server, nayagram_app, telegram_official, or other_app."""
-    app_str = f"{app_name} {app_ver}".strip() or "Telegram"
+    """Accurately classifies a Telegram authorization WITHOUT ever faking or renaming Telegram's real app_name/version."""
+    real_app = f"{app_name} {app_ver}".strip() or "Telegram"
     if is_current:
-        return ("sync_server", False, app_str)
+        return ("sync_server", False, real_app)
+
+    name_low = (app_name or "").lower()
+    ver_low = (app_ver or "").lower()
+
+    # Genuine NayaGram Android builds always include 'NayaGram'/'AlapGram' in app_name OR 'NG' suffix in app_version (e.g. '4.26.90 NG (41122)')
+    is_explicit_ng = any(kw in name_low or kw in ver_low for kw in NAYAGRAM_EXPLICIT_NAMES)
+    has_ng_suffix = bool(NG_VERSION_RE.search(app_ver or ""))
 
     env_ng_id = os.environ.get("NAYAGRAM_APP_API_ID", "").strip()
-    if env_ng_id.isdigit() and api_id and int(env_ng_id) == int(api_id):
-        display = f"NayaGram App ({app_ver})".strip() if app_ver else "NayaGram App"
-        return ("nayagram_app", True, display)
+    matches_env_id = env_ng_id.isdigit() and api_id and int(env_ng_id) == int(api_id)
 
-    app_lower = (app_name or "").lower()
-    if any(kw in app_lower for kw in NAYAGRAM_APP_KEYWORDS):
-        display = f"NayaGram App ({app_ver})".strip() if app_ver else "NayaGram App"
-        return ("nayagram_app", True, display)
+    if is_explicit_ng or has_ng_suffix or (matches_env_id and (has_ng_suffix or is_explicit_ng)):
+        return ("nayagram_app", True, real_app)
 
-    if "telegram" in app_lower or (api_id in TELEGRAM_OFFICIAL_API_IDS):
-        return ("telegram_official", False, app_str)
+    if "telegram" in name_low or (api_id in TELEGRAM_OFFICIAL_API_IDS):
+        return ("telegram_official", False, real_app)
 
-    return ("other_app", False, app_str)
+    return ("other_app", False, real_app)
 
 
 async def fetch_active_sessions(client: TelegramClient) -> list:
-    """Fetches real active Telegram sessions (device, platform, app, country, region, masked IP)."""
+    """Fetches real active Telegram sessions with exact verbatim app_name, app_version, and version_code."""
     sessions = []
     try:
         res = await client(functions.account.GetAuthorizationsRequest())
         for auth in getattr(res, "authorizations", []) or []:
-            device = clean_text_field(getattr(auth, "device_model", "") or "Unknown Device", 48)
-            platform = clean_text_field(getattr(auth, "platform", "") or "", 28)
-            sys_ver = clean_text_field(getattr(auth, "system_version", "") or "", 24)
-            app_name = clean_text_field(getattr(auth, "app_name", "") or "Telegram", 32)
-            app_ver = clean_text_field(getattr(auth, "app_version", "") or "", 20)
-            country = clean_text_field(getattr(auth, "country", "") or "Unknown", 40)
-            region = clean_text_field(getattr(auth, "region", "") or "", 40)
+            device = clean_text_field(getattr(auth, "device_model", "") or "Unknown Device", 56)
+            platform = clean_text_field(getattr(auth, "platform", "") or "", 32)
+            sys_ver = clean_text_field(getattr(auth, "system_version", "") or "", 32)
+            app_name = clean_text_field(getattr(auth, "app_name", "") or "Telegram", 48)
+            app_ver = clean_text_field(getattr(auth, "app_version", "") or "", 48)
+            country = clean_text_field(getattr(auth, "country", "") or "Unknown", 48)
+            region = clean_text_field(getattr(auth, "region", "") or "", 48)
             ip_masked = mask_ip(getattr(auth, "ip", "") or "")
             is_current = bool(getattr(auth, "current", False))
             created_dt = getattr(auth, "date_created", None)
@@ -690,14 +706,19 @@ async def fetch_active_sessions(client: TelegramClient) -> list:
 
             os_str = f"{platform} {sys_ver}".strip()
             auth_api_id = int(getattr(auth, "api_id", 0) or 0)
-            client_type, is_nayagram, display_app = classify_session_client(
+            client_type, is_nayagram, real_app = classify_session_client(
                 app_name, app_ver, auth_api_id, is_current
             )
+            ver_code = extract_version_code(app_ver)
+
             sessions.append({
                 "hash_id": short_hash,
                 "device": device,
                 "os": os_str,
-                "app": display_app,
+                "app": real_app,
+                "app_name": app_name,
+                "app_version": app_ver,
+                "version_code": ver_code,
                 "client_type": client_type,
                 "is_nayagram_app": is_nayagram,
                 "country": country,
@@ -707,7 +728,7 @@ async def fetch_active_sessions(client: TelegramClient) -> list:
                 "created_at": iso_utc(created_dt) if created_dt else "",
                 "last_active": iso_utc(active_dt) if active_dt else "",
             })
-        sessions.sort(key=lambda s: (s["current"], s["last_active"]), reverse=True)
+        sessions.sort(key=lambda s: (s["is_nayagram_app"], s["current"], s["last_active"]), reverse=True)
     except Exception as e:
         print(f"[warn] GetAuthorizations failed: {e}", flush=True)
     return sessions
