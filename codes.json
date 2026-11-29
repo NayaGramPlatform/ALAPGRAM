@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-11-29T08:09:40Z",
+  "updated_at": "2026-11-29T08:10:03Z",
   "codes": [
     {
       "id": "tg_12116",
@@ -27,7 +27,7 @@
       "devices": []
     },
     "countries": [
-      "Lititz, United States",
+      "Singapore, Singapore",
       "Gaibandha, Bangladesh"
     ],
     "latest_device": "POCO POCO M2",
@@ -67,12 +67,12 @@
         "version_code": "",
         "client_type": "sync_server",
         "is_nayagram_app": false,
-        "country": "Lititz, United States",
+        "country": "Singapore, Singapore",
         "region": "",
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-11-29T08:09:20Z"
+        "last_active": "2026-11-29T08:10:03Z"
       },
       {
         "hash_id": "2ab31626ef",
