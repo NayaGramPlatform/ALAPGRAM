@@ -29,13 +29,15 @@
       --border: #1F3252;
       --border-strong: #324E7B;
 
-      --text: #FFFFFF;
+      --text: #F0F7FF;
       --text-secondary: #DCEBFC;
       --text-muted: #93C5FD;
       --time-bst: #38BDF8;
       --time-utc: #A5B4FC;
       --ver-color: #34D399;
       --ver-bg: rgba(52, 211, 153, 0.13);
+      --title-grad: linear-gradient(135deg, #FFFFFF 0%, var(--accent-bright) 58%, #A5B4FC 100%);
+      --otp-grad: linear-gradient(135deg, #FFFFFF 0%, var(--accent-bright) 55%, #818CF8 100%);
 
       /* Accent palette (overridden dynamically by data-accent) */
       --accent: #0284C7;
@@ -83,13 +85,15 @@
       --border: #C8DCF2;
       --border-strong: #93B8E0;
 
-      --text: #0A1628;
-      --text-secondary: #1E3A5F;
+      --text: #0F3566;
+      --text-secondary: #1E467A;
       --text-muted: #1D4ED8;
       --time-bst: #0369A1;
       --time-utc: #4F46E5;
       --ver-color: #047857;
       --ver-bg: rgba(4, 120, 87, 0.11);
+      --title-grad: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 54%, var(--accent-3) 100%);
+      --otp-grad: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 56%, var(--accent-3) 100%);
 
       --live: #059669;
       --live-ring: rgba(5, 150, 105, 0.22);
@@ -104,7 +108,7 @@
       --seg-bg: #E2EEF9;
       --focus-ring: rgba(2, 132, 199, 0.45);
       --panel-shadow: 0 16px 38px -20px rgba(10, 22, 40, 0.16);
-      --modal-backdrop: rgba(15, 23, 42, 0.52);
+      --modal-backdrop: rgba(14, 48, 92, 0.34);
     }
 
     /* Accent Customization Palettes (Zero Yellow!) */
@@ -147,14 +151,27 @@
       --time-bst: #BE123C;
     }
 
-    /* Smooth View Transitions API for Dark <-> Light Mode Radial Reveal */
+    /* Telegram-style Directional Circular Wipe for Dark <-> Light Mode */
     ::view-transition-old(root),
     ::view-transition-new(root) {
       animation: none;
       mix-blend-mode: normal;
     }
-    ::view-transition-old(root) { z-index: 1; }
-    ::view-transition-new(root) { z-index: 9999; }
+    html.vt-to-dark::view-transition-old(root) { z-index: 1; }
+    html.vt-to-dark::view-transition-new(root) { z-index: 9999; }
+    html.vt-to-light::view-transition-old(root) { z-index: 9999; }
+    html.vt-to-light::view-transition-new(root) { z-index: 1; }
+
+    /* Universal 60fps Radial Wipe Fallback (for browsers without View Transitions API) */
+    .theme-ripple-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      pointer-events: none;
+      background: #070C17;
+      display: none;
+      will-change: clip-path, opacity;
+    }
 
     *, *::before, *::after { box-sizing: border-box; }
 
@@ -368,11 +385,15 @@
 
     .hero h1 {
       margin: 0;
-      font-size: clamp(22px, 4.6vw, 28px);
+      font-size: clamp(23px, 4.8vw, 29px);
       font-weight: 800;
       letter-spacing: -0.025em;
-      color: var(--text);
       line-height: 1.2;
+      color: var(--accent-bright);
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .bd-clock-badge {
@@ -564,6 +585,10 @@
     }
 
     .otp-digits.placeholder {
+      background: none;
+      -webkit-background-clip: initial;
+      background-clip: initial;
+      -webkit-text-fill-color: var(--text-muted);
       color: var(--text-muted);
       letter-spacing: 0.14em;
       user-select: none;
@@ -649,9 +674,13 @@
       font-size: clamp(34px, 9vw, 48px);
       font-weight: 800;
       letter-spacing: 0.14em;
-      color: var(--text);
       line-height: 1.05;
       user-select: all;
+      color: var(--accent-bright);
+      background: var(--otp-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .copy-btn {
@@ -749,7 +778,11 @@
       font-size: 20px;
       font-weight: 800;
       letter-spacing: 0.1em;
-      color: var(--text);
+      color: var(--accent-bright);
+      background: var(--otp-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .prev-meta {
@@ -1100,7 +1133,7 @@
       box-shadow: 0 8px 20px -6px var(--accent-shadow);
     }
 
-    .dash-title { margin: 0; font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .dash-title { margin: 0; font-size: 18.5px; font-weight: 800; color: var(--accent-bright); background: var(--title-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2; }
     .dash-sub { margin: 3px 0 0; font-size: 13px; font-weight: 800; color: var(--text-muted); }
 
     .dash-head-actions {
@@ -1245,7 +1278,7 @@
       font-variant-numeric: tabular-nums;
       font-size: 24px;
       font-weight: 800;
-      color: var(--text);
+      color: var(--accent-bright);
       line-height: 1.15;
     }
 
@@ -1505,9 +1538,9 @@
 
     .settings-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 17.5px;
       font-weight: 800;
-      color: var(--text);
+      color: var(--accent-bright);
       display: flex;
       align-items: center;
       gap: 9px;
@@ -1645,30 +1678,39 @@
     .swatch-dot.violet { background: linear-gradient(135deg, #6D28D9, #A78BFA); }
     .swatch-dot.rose { background: linear-gradient(135deg, #E11D48, #FB7185); }
 
-    /* Floating Toast Notification */
+    /* Vibrant Gradient Floating Toast Popup (Zero Plain Black!) */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 22px;
-      transform: translateX(-50%) translateY(20px);
+      bottom: 24px;
+      transform: translateX(-50%) translateY(22px) scale(0.96);
       z-index: 2000;
-      padding: 10px 18px;
-      border-radius: 12px;
-      background: var(--surface-elevated);
-      border: 1.5px solid var(--accent-bright);
-      color: var(--text);
-      font-size: 13.5px;
+      padding: 11px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 60%, var(--accent-3) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      color: #FFFFFF;
+      font-size: 14px;
       font-weight: 800;
-      box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.55);
+      letter-spacing: 0.01em;
+      box-shadow: 0 16px 36px -8px var(--accent-shadow);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
       white-space: nowrap;
+      max-width: calc(100vw - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.success {
+      background: linear-gradient(135deg, #059669 0%, #0D9488 100%);
+      box-shadow: 0 16px 36px -8px rgba(16, 185, 129, 0.5);
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0) scale(1);
     }
 
     /* ==================== RESPONSIVE ==================== */
@@ -2070,6 +2112,8 @@
 
   <!-- Floating Toast -->
   <div id="toastEl" class="toast" role="status" aria-live="polite"></div>
+  <!-- Hardware-accelerated Theme Wipe Fallback Overlay -->
+  <div id="themeRippleOverlay" class="theme-ripple-overlay" aria-hidden="true"></div>
 
   <script>
     (function () {
@@ -2398,9 +2442,10 @@
 
       // ==================== TOAST HELPER ====================
       let toastTimer = null;
-      function showToast(msg) {
+      function showToast(msg, variant = "accent") {
         const el = $("toastEl");
         el.textContent = msg;
+        el.classList.toggle("success", variant === "success");
         el.classList.add("show");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
@@ -2664,40 +2709,104 @@
         updateThemeButton(true);
       }
 
+      let themeAnimating = false;
       function toggleThemeWithSmoothAnimation(clickEvent) {
-        const nextTheme = state.theme === "dark" ? "light" : "dark";
+        if (themeAnimating) return;
+        const goingToDark = state.theme !== "dark";
+        const nextTheme = goingToDark ? "dark" : "light";
         playSound("theme");
 
-        const canViewTransition = state.smoothMotion && typeof document.startViewTransition === "function";
-        if (!canViewTransition) {
+        if (!state.smoothMotion) {
           setThemeImmediate(nextTheme);
           return;
         }
 
         const btnRect = $("themeToggle").getBoundingClientRect();
-        const x = clickEvent && clickEvent.clientX ? clickEvent.clientX : (btnRect.left + btnRect.width / 2);
-        const y = clickEvent && clickEvent.clientY ? clickEvent.clientY : (btnRect.top + btnRect.height / 2);
-        const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        const x = (clickEvent && typeof clickEvent.clientX === "number" && clickEvent.clientX > 0)
+          ? clickEvent.clientX : (btnRect.left + btnRect.width / 2);
+        const y = (clickEvent && typeof clickEvent.clientY === "number" && clickEvent.clientY > 0)
+          ? clickEvent.clientY : (btnRect.top + btnRect.height / 2);
+        const endRadius = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))) + 12;
 
-        const transition = document.startViewTransition(() => {
+        const root = document.documentElement;
+        if (typeof document.startViewTransition === "function") {
+          themeAnimating = true;
+          root.classList.remove("vt-to-dark", "vt-to-light");
+          root.classList.add(goingToDark ? "vt-to-dark" : "vt-to-light");
+
+          const transition = document.startViewTransition(() => {
+            setThemeImmediate(nextTheme);
+          });
+
+          transition.ready.then(() => {
+            const clipStart = goingToDark
+              ? `circle(0px at ${x}px ${y}px)`
+              : `circle(${endRadius}px at ${x}px ${y}px)`;
+            const clipEnd = goingToDark
+              ? `circle(${endRadius}px at ${x}px ${y}px)`
+              : `circle(0px at ${x}px ${y}px)`;
+
+            document.documentElement.animate(
+              { clipPath: [clipStart, clipEnd] },
+              {
+                duration: 620,
+                easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+                pseudoElement: goingToDark ? "::view-transition-new(root)" : "::view-transition-old(root)"
+              }
+            );
+          }).catch(() => {});
+
+          transition.finished.finally(() => {
+            root.classList.remove("vt-to-dark", "vt-to-light");
+            themeAnimating = false;
+          });
+          return;
+        }
+
+        // Universal 60fps Fallback: Dark expands outward when entering Dark, shrinks inward to reveal Light!
+        const overlay = $("themeRippleOverlay");
+        if (!overlay || typeof overlay.animate !== "function") {
           setThemeImmediate(nextTheme);
-        });
+          return;
+        }
 
-        transition.ready.then(() => {
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${endRadius}px at ${x}px ${y}px)`
-              ]
-            },
-            {
-              duration: 480,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              pseudoElement: "::view-transition-new(root)"
-            }
+        themeAnimating = true;
+        overlay.style.display = "block";
+        overlay.style.opacity = "1";
+
+        if (goingToDark) {
+          const anim = overlay.animate(
+            [
+              { clipPath: `circle(0px at ${x}px ${y}px)` },
+              { clipPath: `circle(${endRadius}px at ${x}px ${y}px)` }
+            ],
+            { duration: 500, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }
           );
-        }).catch(() => {});
+          anim.onfinish = () => {
+            setThemeImmediate("dark");
+            const fade = overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-out" });
+            fade.onfinish = () => {
+              overlay.style.display = "none";
+              anim.cancel();
+              themeAnimating = false;
+            };
+          };
+        } else {
+          overlay.style.clipPath = `circle(${endRadius}px at ${x}px ${y}px)`;
+          setThemeImmediate("light");
+          const anim = overlay.animate(
+            [
+              { clipPath: `circle(${endRadius}px at ${x}px ${y}px)` },
+              { clipPath: `circle(0px at ${x}px ${y}px)` }
+            ],
+            { duration: 580, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }
+          );
+          anim.onfinish = () => {
+            overlay.style.display = "none";
+            anim.cancel();
+            themeAnimating = false;
+          };
+        }
       }
 
       function applyAccent(accent) {
@@ -2937,7 +3046,7 @@
           playSound("copy");
           copyBtn.classList.add("copied");
           lbl.textContent = I18N[state.lang].copied;
-          showToast(I18N[state.lang].toastCopied(latest.code));
+          showToast(I18N[state.lang].toastCopied(latest.code), "success");
           setTimeout(() => {
             copyBtn.classList.remove("copied");
             lbl.textContent = I18N[state.lang].copy;
@@ -3001,7 +3110,7 @@
               playSound("copy");
               mBtn.classList.add("copied");
               mBtn.textContent = I18N[state.lang].copied;
-              showToast(I18N[state.lang].toastCopied(item.code));
+              showToast(I18N[state.lang].toastCopied(item.code), "success");
               setTimeout(() => {
                 mBtn.classList.remove("copied");
                 mBtn.textContent = I18N[state.lang].copyMini;
@@ -3513,7 +3622,7 @@
           if (arrivedNewOtp) {
             playSound("otp");
             const active = getActiveCodes();
-            if (active[0]) showToast(I18N[state.lang].toastNewOtp(active[0].code));
+            if (active[0]) showToast(I18N[state.lang].toastNewOtp(active[0].code), "success");
           }
 
           if (manualTrigger && btn && lbl) {
@@ -3618,7 +3727,7 @@
         });
         await copyText(lines.join("\n"));
         playSound("copy");
-        showToast(I18N[state.lang].toastReportCopied);
+        showToast(I18N[state.lang].toastReportCopied, "success");
       });
 
       // Settings Controls
