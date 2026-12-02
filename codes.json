@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-02T16:00:54Z",
+  "updated_at": "2026-12-02T16:08:56Z",
   "codes": [],
   "security": {
     "status": "safe",
@@ -57,7 +57,7 @@
       {
         "hash_id": "5feceb66ff",
         "device": "PC 64bit",
-        "os": "Android 7.0.0",
+        "os": "Android 6.8.0",
         "app": "GramTeam 1.46.0",
         "app_name": "GramTeam",
         "app_version": "1.46.0",
@@ -69,24 +69,7 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-02T15:54:31Z"
-      },
-      {
-        "hash_id": "336914d3e9",
-        "device": "POCO POCO M2",
-        "os": "Android 11 (30)",
-        "app": "Telegram Android 13.3.1",
-        "app_name": "Telegram Android",
-        "app_version": "13.3.1",
-        "version_code": "",
-        "client_type": "telegram_official",
-        "is_nayagram_app": false,
-        "country": "Gaibandha, Bangladesh",
-        "region": "",
-        "ip_masked": "",
-        "current": false,
-        "created_at": "2026-03-26T10:12:32Z",
-        "last_active": "2026-12-02T16:00:27Z"
+        "last_active": "2026-12-02T16:01:33Z"
       },
       {
         "hash_id": "2ab31626ef",
@@ -103,7 +86,24 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-11-29T08:02:31Z",
-        "last_active": "2026-12-02T15:50:26Z"
+        "last_active": "2026-12-02T16:08:27Z"
+      },
+      {
+        "hash_id": "336914d3e9",
+        "device": "POCO POCO M2",
+        "os": "Android 11 (30)",
+        "app": "Telegram Android 13.4.2",
+        "app_name": "Telegram Android",
+        "app_version": "13.4.2",
+        "version_code": "",
+        "client_type": "telegram_official",
+        "is_nayagram_app": false,
+        "country": "Gaibandha, Bangladesh",
+        "region": "",
+        "ip_masked": "",
+        "current": false,
+        "created_at": "2026-03-26T10:12:32Z",
+        "last_active": "2026-12-02T16:04:39Z"
       }
     ],
     "portal_access": []
