@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-02T00:34:39Z",
+  "updated_at": "2026-12-02T01:05:13Z",
   "codes": [],
   "security": {
     "status": "safe",
@@ -24,7 +24,7 @@
           "app_version": "4.26.90 NG",
           "version_code": "",
           "country": "Gaibandha, Bangladesh",
-          "last_active": "2026-12-01T16:00:19Z",
+          "last_active": "2026-12-02T00:55:49Z",
           "created_at": "2026-11-29T08:57:08Z"
         }
       ]
@@ -52,12 +52,12 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-11-29T08:57:08Z",
-        "last_active": "2026-12-01T16:00:19Z"
+        "last_active": "2026-12-02T00:55:49Z"
       },
       {
         "hash_id": "5feceb66ff",
         "device": "PC 64bit",
-        "os": "Android 6.8.0",
+        "os": "Android 7.0.0",
         "app": "GramTeam 1.46.0",
         "app_name": "GramTeam",
         "app_version": "1.46.0",
@@ -69,24 +69,7 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-02T00:19:44Z"
-      },
-      {
-        "hash_id": "2ab31626ef",
-        "device": "POCO POCO M2",
-        "os": "Android 11 (30)",
-        "app": "FenixUz 1.4.1",
-        "app_name": "FenixUz",
-        "app_version": "1.4.1",
-        "version_code": "",
-        "client_type": "other_app",
-        "is_nayagram_app": false,
-        "country": "Gaibandha, Bangladesh",
-        "region": "",
-        "ip_masked": "",
-        "current": false,
-        "created_at": "2026-11-29T08:02:31Z",
-        "last_active": "2026-12-02T00:34:20Z"
+        "last_active": "2026-12-02T00:35:13Z"
       },
       {
         "hash_id": "336914d3e9",
@@ -103,7 +86,24 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-03-26T10:12:32Z",
-        "last_active": "2026-12-02T00:30:25Z"
+        "last_active": "2026-12-02T01:04:51Z"
+      },
+      {
+        "hash_id": "2ab31626ef",
+        "device": "POCO POCO M2",
+        "os": "Android 11 (30)",
+        "app": "FenixUz 1.4.1",
+        "app_name": "FenixUz",
+        "app_version": "1.4.1",
+        "version_code": "",
+        "client_type": "other_app",
+        "is_nayagram_app": false,
+        "country": "Gaibandha, Bangladesh",
+        "region": "",
+        "ip_masked": "",
+        "current": false,
+        "created_at": "2026-11-29T08:02:31Z",
+        "last_active": "2026-12-02T01:04:43Z"
       }
     ],
     "portal_access": []
