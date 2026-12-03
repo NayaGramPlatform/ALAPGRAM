@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-03T16:44:33Z",
+  "updated_at": "2026-12-03T17:36:40Z",
   "codes": [],
   "security": {
     "status": "watch",
@@ -43,7 +43,7 @@
     "countries": [
       "Gaibandha, Bangladesh",
       "United States",
-      "Singapore, Singapore"
+      "Des Moines, United States"
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
@@ -98,19 +98,19 @@
       {
         "hash_id": "5feceb66ff",
         "device": "PC 64bit",
-        "os": "Android 6.8.0",
+        "os": "Android 7.0.0",
         "app": "GramTeam 1.46.0",
         "app_name": "GramTeam",
         "app_version": "1.46.0",
         "version_code": "",
         "client_type": "sync_server",
         "is_nayagram_app": false,
-        "country": "Singapore, Singapore",
+        "country": "Des Moines, United States",
         "region": "",
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-03T16:43:43Z"
+        "last_active": "2026-12-03T17:36:38Z"
       },
       {
         "hash_id": "2ab31626ef",
