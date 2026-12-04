@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-04T15:30:03Z",
+  "updated_at": "2026-12-04T15:32:39Z",
   "codes": [],
   "security": {
     "status": "watch",
@@ -54,8 +54,7 @@
     "countries": [
       "Gaibandha, Bangladesh",
       "United States",
-      "Singapore, Singapore",
-      "BD"
+      "Singapore, Singapore"
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
@@ -139,7 +138,24 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-04T15:03:00Z"
+        "last_active": "2026-12-04T15:30:49Z"
+      },
+      {
+        "hash_id": "2ab31626ef",
+        "device": "POCO POCO M2",
+        "os": "Android 11 (30)",
+        "app": "FenixUz 1.4.1",
+        "app_name": "FenixUz",
+        "app_version": "1.4.1",
+        "version_code": "",
+        "client_type": "other_app",
+        "is_nayagram_app": false,
+        "country": "Gaibandha, Bangladesh",
+        "region": "",
+        "ip_masked": "",
+        "current": false,
+        "created_at": "2026-11-29T08:02:31Z",
+        "last_active": "2026-12-04T15:32:23Z"
       },
       {
         "hash_id": "336914d3e9",
@@ -157,39 +173,8 @@
         "current": false,
         "created_at": "2026-03-26T10:12:32Z",
         "last_active": "2026-12-04T15:29:37Z"
-      },
-      {
-        "hash_id": "2ab31626ef",
-        "device": "POCO POCO M2",
-        "os": "Android 11 (30)",
-        "app": "FenixUz 1.4.1",
-        "app_name": "FenixUz",
-        "app_version": "1.4.1",
-        "version_code": "",
-        "client_type": "other_app",
-        "is_nayagram_app": false,
-        "country": "Gaibandha, Bangladesh",
-        "region": "",
-        "ip_masked": "",
-        "current": false,
-        "created_at": "2026-11-29T08:02:31Z",
-        "last_active": "2026-12-04T15:16:56Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_89477677d3b9",
-        "country": "BD",
-        "country_code": "BD",
-        "city": "",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "103.91.x.x",
-        "attempts": 3,
-        "hits_10m": 3,
-        "first_seen": "2026-12-04T15:28:08Z",
-        "last_seen": "2026-12-04T15:28:58Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
