@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-05T05:01:35Z",
+  "updated_at": "2026-12-05T05:04:20Z",
   "codes": [
     {
       "id": "tg_12565",
@@ -15,7 +15,7 @@
   ],
   "security": {
     "status": "watch",
-    "attempts_15m": 1,
+    "attempts_15m": 0,
     "attempts_1h": 1,
     "attempts_24h": 2,
     "failed_24h": 0,
@@ -33,7 +33,7 @@
           "app_version": "4.26.95 NG",
           "version_code": "",
           "country": "United States",
-          "last_active": "2026-12-05T04:51:11Z",
+          "last_active": "2026-12-05T05:03:33Z",
           "created_at": "2026-12-05T04:51:11Z"
         },
         {
@@ -74,7 +74,8 @@
     "countries": [
       "United States",
       "Gaibandha, Bangladesh",
-      "Singapore, Singapore"
+      "Singapore, Singapore",
+      "US"
     ],
     "latest_device": "Google sdk_gphone64_arm64",
     "latest_country": "United States",
@@ -118,7 +119,7 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-12-05T04:51:11Z",
-        "last_active": "2026-12-05T04:51:11Z"
+        "last_active": "2026-12-05T05:03:33Z"
       },
       {
         "hash_id": "36afc04e3f",
@@ -186,7 +187,7 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-05T05:01:35Z"
+        "last_active": "2026-12-05T05:02:09Z"
       },
       {
         "hash_id": "2ab31626ef",
@@ -223,6 +224,20 @@
         "last_active": "2026-12-05T05:00:49Z"
       }
     ],
-    "portal_access": []
+    "portal_access": [
+      {
+        "id": "vis_79ebd25461b7",
+        "country": "US",
+        "country_code": "US",
+        "city": "",
+        "device": "Android Device \u00b7 Chrome",
+        "ip_masked": "108.177.x.x",
+        "attempts": 1,
+        "hits_10m": 1,
+        "first_seen": "2026-12-05T05:03:32Z",
+        "last_seen": "2026-12-05T05:03:32Z",
+        "risk": "normal"
+      }
+    ]
   }
 }
