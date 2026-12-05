@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-05T00:23:44Z",
+  "updated_at": "2026-12-05T00:25:08Z",
   "codes": [],
   "security": {
     "status": "watch",
@@ -126,7 +126,7 @@
       {
         "hash_id": "5feceb66ff",
         "device": "PC 64bit",
-        "os": "Android 7.0.0",
+        "os": "Android 6.8.0",
         "app": "GramTeam 1.46.0",
         "app_name": "GramTeam",
         "app_version": "1.46.0",
@@ -138,7 +138,24 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-04T23:14:31Z"
+        "last_active": "2026-12-05T00:24:17Z"
+      },
+      {
+        "hash_id": "2ab31626ef",
+        "device": "POCO POCO M2",
+        "os": "Android 11 (30)",
+        "app": "FenixUz 1.4.1",
+        "app_name": "FenixUz",
+        "app_version": "1.4.1",
+        "version_code": "",
+        "client_type": "other_app",
+        "is_nayagram_app": false,
+        "country": "Gaibandha, Bangladesh",
+        "region": "",
+        "ip_masked": "",
+        "current": false,
+        "created_at": "2026-11-29T08:02:31Z",
+        "last_active": "2026-12-05T00:24:58Z"
       },
       {
         "hash_id": "336914d3e9",
@@ -156,23 +173,6 @@
         "current": false,
         "created_at": "2026-03-26T10:12:32Z",
         "last_active": "2026-12-05T00:23:24Z"
-      },
-      {
-        "hash_id": "2ab31626ef",
-        "device": "POCO POCO M2",
-        "os": "Android 11 (30)",
-        "app": "FenixUz 1.4.1",
-        "app_name": "FenixUz",
-        "app_version": "1.4.1",
-        "version_code": "",
-        "client_type": "other_app",
-        "is_nayagram_app": false,
-        "country": "Gaibandha, Bangladesh",
-        "region": "",
-        "ip_masked": "",
-        "current": false,
-        "created_at": "2026-11-29T08:02:31Z",
-        "last_active": "2026-12-05T00:22:20Z"
       }
     ],
     "portal_access": []
