@@ -2,12 +2,12 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-06T19:59:43Z",
+  "updated_at": "2026-12-06T21:22:18Z",
   "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
-    "attempts_1h": 1,
+    "attempts_1h": 0,
     "attempts_24h": 3,
     "failed_24h": 0,
     "new_logins_24h": 0,
@@ -76,7 +76,7 @@
     "countries": [
       "Gaibandha, Bangladesh",
       "United States",
-      "Singapore, Singapore"
+      "Phoenix, United States"
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
@@ -245,12 +245,12 @@
         "version_code": "",
         "client_type": "sync_server",
         "is_nayagram_app": false,
-        "country": "Singapore, Singapore",
+        "country": "Phoenix, United States",
         "region": "",
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-06T19:45:18Z"
+        "last_active": "2026-12-06T21:22:17Z"
       },
       {
         "hash_id": "336914d3e9",
