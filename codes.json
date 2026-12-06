@@ -2,17 +2,8 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-06T01:04:19Z",
-  "codes": [
-    {
-      "id": "tg_12627",
-      "code": "77592",
-      "received_at": "2026-12-06T00:49:11Z",
-      "source": "+42777",
-      "device": "Telegram Service (+42777)",
-      "country": "Unknown"
-    }
-  ],
+  "updated_at": "2026-12-06T01:19:19Z",
+  "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
@@ -85,7 +76,8 @@
     "countries": [
       "United States",
       "Gaibandha, Bangladesh",
-      "Singapore, Singapore"
+      "Singapore, Singapore",
+      "US"
     ],
     "latest_device": "Google sdk_gphone64_arm64",
     "latest_country": "United States",
@@ -214,7 +206,7 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-06T00:52:15Z"
+        "last_active": "2026-12-06T01:04:53Z"
       },
       {
         "hash_id": "2ab31626ef",
@@ -251,6 +243,20 @@
         "last_active": "2026-12-06T00:25:56Z"
       }
     ],
-    "portal_access": []
+    "portal_access": [
+      {
+        "id": "vis_79ebd25461b7",
+        "country": "US",
+        "country_code": "US",
+        "city": "",
+        "device": "Android Device \u00b7 Chrome",
+        "ip_masked": "108.177.x.x",
+        "attempts": 1,
+        "hits_10m": 0,
+        "first_seen": "2026-12-06T01:08:52Z",
+        "last_seen": "2026-12-06T01:08:52Z",
+        "risk": "normal"
+      }
+    ]
   }
 }
