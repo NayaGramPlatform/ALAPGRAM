@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-06T02:46:13Z",
+  "updated_at": "2026-12-06T04:07:30Z",
   "codes": [],
   "security": {
     "status": "watch",
@@ -19,12 +19,12 @@
         {
           "device": "POCO POCO M2",
           "os": "Android 11 (30)",
-          "app": "NayaGram 4.26.93 NG",
+          "app": "NayaGram 4.26.95 NG",
           "app_name": "NayaGram",
-          "app_version": "4.26.93 NG",
+          "app_version": "4.26.95 NG",
           "version_code": "",
           "country": "Gaibandha, Bangladesh",
-          "last_active": "2026-12-06T02:38:48Z",
+          "last_active": "2026-12-06T03:50:11Z",
           "created_at": "2026-11-29T08:57:08Z"
         },
         {
@@ -76,7 +76,7 @@
     "countries": [
       "Gaibandha, Bangladesh",
       "United States",
-      "Singapore, Singapore"
+      "San Jose, United States"
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
@@ -109,9 +109,9 @@
         "hash_id": "36afc04e3f",
         "device": "POCO POCO M2",
         "os": "Android 11 (30)",
-        "app": "NayaGram 4.26.93 NG",
+        "app": "NayaGram 4.26.95 NG",
         "app_name": "NayaGram",
-        "app_version": "4.26.93 NG",
+        "app_version": "4.26.95 NG",
         "version_code": "",
         "client_type": "nayagram_app",
         "is_nayagram_app": true,
@@ -120,7 +120,7 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-11-29T08:57:08Z",
-        "last_active": "2026-12-06T02:38:48Z"
+        "last_active": "2026-12-06T03:50:11Z"
       },
       {
         "hash_id": "0423eced95",
@@ -200,12 +200,12 @@
         "version_code": "",
         "client_type": "sync_server",
         "is_nayagram_app": false,
-        "country": "Singapore, Singapore",
+        "country": "San Jose, United States",
         "region": "",
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-06T02:46:13Z"
+        "last_active": "2026-12-06T04:07:29Z"
       },
       {
         "hash_id": "336914d3e9",
@@ -222,7 +222,7 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-03-26T10:12:32Z",
-        "last_active": "2026-12-06T02:45:57Z"
+        "last_active": "2026-12-06T03:45:00Z"
       },
       {
         "hash_id": "2ab31626ef",
@@ -239,7 +239,7 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-11-29T08:02:31Z",
-        "last_active": "2026-12-06T02:45:34Z"
+        "last_active": "2026-12-06T03:44:55Z"
       }
     ],
     "portal_access": []
