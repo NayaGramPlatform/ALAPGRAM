@@ -2,13 +2,13 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-06T04:07:54Z",
+  "updated_at": "2026-12-06T04:49:19Z",
   "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
     "attempts_1h": 0,
-    "attempts_24h": 2,
+    "attempts_24h": 1,
     "failed_24h": 0,
     "new_logins_24h": 0,
     "active_device_count": 8,
@@ -85,17 +85,6 @@
         "id": "ev_12627",
         "type": "otp_request",
         "received_at": "2026-12-06T00:49:11Z",
-        "device": "Telegram Service (+42777)",
-        "location": "Telegram Cloud",
-        "country": "Unknown",
-        "ip_masked": "",
-        "has_code": true,
-        "risk": "normal"
-      },
-      {
-        "id": "ev_12565",
-        "type": "otp_request",
-        "received_at": "2026-12-05T04:49:13Z",
         "device": "Telegram Service (+42777)",
         "location": "Telegram Cloud",
         "country": "Unknown",
@@ -205,7 +194,7 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-06T04:07:53Z"
+        "last_active": "2026-12-06T04:08:33Z"
       },
       {
         "hash_id": "336914d3e9",
@@ -222,7 +211,7 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-03-26T10:12:32Z",
-        "last_active": "2026-12-06T03:45:00Z"
+        "last_active": "2026-12-06T04:15:08Z"
       },
       {
         "hash_id": "2ab31626ef",
@@ -239,7 +228,7 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-11-29T08:02:31Z",
-        "last_active": "2026-12-06T03:44:55Z"
+        "last_active": "2026-12-06T04:15:04Z"
       }
     ],
     "portal_access": []
