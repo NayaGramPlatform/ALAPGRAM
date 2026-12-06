@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-06T00:49:11Z",
+  "updated_at": "2026-12-06T00:51:42Z",
   "codes": [
     {
       "id": "tg_12627",
@@ -20,11 +20,22 @@
     "attempts_24h": 2,
     "failed_24h": 0,
     "new_logins_24h": 0,
-    "active_device_count": 7,
+    "active_device_count": 8,
     "nayagram_app": {
       "logged_in": true,
-      "session_count": 4,
+      "session_count": 5,
       "devices": [
+        {
+          "device": "Google sdk_gphone64_arm64",
+          "os": "Android 16 (36)",
+          "app": "NayaGram 4.26.96 NG",
+          "app_name": "NayaGram",
+          "app_version": "4.26.96 NG",
+          "version_code": "",
+          "country": "United States",
+          "last_active": "2026-12-06T00:51:17Z",
+          "created_at": "2026-12-06T00:51:17Z"
+        },
         {
           "device": "POCO POCO M2",
           "os": "Android 11 (30)",
@@ -72,12 +83,13 @@
       ]
     },
     "countries": [
-      "Gaibandha, Bangladesh",
       "United States",
-      "Singapore, Singapore"
+      "Gaibandha, Bangladesh",
+      "Singapore, Singapore",
+      "US"
     ],
-    "latest_device": "POCO POCO M2",
-    "latest_country": "Gaibandha, Bangladesh",
+    "latest_device": "Google sdk_gphone64_arm64",
+    "latest_country": "United States",
     "events": [
       {
         "id": "ev_12627",
@@ -103,6 +115,23 @@
       }
     ],
     "active_sessions": [
+      {
+        "hash_id": "0423eced95",
+        "device": "Google sdk_gphone64_arm64",
+        "os": "Android 16 (36)",
+        "app": "NayaGram 4.26.96 NG",
+        "app_name": "NayaGram",
+        "app_version": "4.26.96 NG",
+        "version_code": "",
+        "client_type": "nayagram_app",
+        "is_nayagram_app": true,
+        "country": "United States",
+        "region": "",
+        "ip_masked": "",
+        "current": false,
+        "created_at": "2026-12-06T00:51:17Z",
+        "last_active": "2026-12-06T00:51:17Z"
+      },
       {
         "hash_id": "36afc04e3f",
         "device": "POCO POCO M2",
@@ -186,7 +215,7 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-06T00:31:20Z"
+        "last_active": "2026-12-06T00:50:02Z"
       },
       {
         "hash_id": "2ab31626ef",
@@ -223,6 +252,20 @@
         "last_active": "2026-12-06T00:25:56Z"
       }
     ],
-    "portal_access": []
+    "portal_access": [
+      {
+        "id": "vis_79ebd25461b7",
+        "country": "US",
+        "country_code": "US",
+        "city": "",
+        "device": "Android Device \u00b7 Chrome",
+        "ip_masked": "108.177.x.x",
+        "attempts": 1,
+        "hits_10m": 1,
+        "first_seen": "2026-12-06T00:50:22Z",
+        "last_seen": "2026-12-06T00:50:22Z",
+        "risk": "normal"
+      }
+    ]
   }
 }
