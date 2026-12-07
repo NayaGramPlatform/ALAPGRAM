@@ -2,13 +2,22 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-07T19:29:44Z",
-  "codes": [],
+  "updated_at": "2026-12-07T20:18:13Z",
+  "codes": [
+    {
+      "id": "tg_12793",
+      "code": "22394",
+      "received_at": "2026-12-07T20:18:13Z",
+      "source": "+42777",
+      "device": "Telegram Service (+42777)",
+      "country": "Unknown"
+    }
+  ],
   "security": {
     "status": "watch",
-    "attempts_15m": 0,
-    "attempts_1h": 0,
-    "attempts_24h": 3,
+    "attempts_15m": 1,
+    "attempts_1h": 1,
+    "attempts_24h": 4,
     "failed_24h": 0,
     "new_logins_24h": 0,
     "active_device_count": 13,
@@ -76,12 +85,22 @@
     "countries": [
       "Gaibandha, Bangladesh",
       "United States",
-      "Singapore, Singapore",
-      "BD"
+      "Singapore, Singapore"
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
     "events": [
+      {
+        "id": "ev_12793",
+        "type": "otp_request",
+        "received_at": "2026-12-07T20:18:13Z",
+        "device": "Telegram Service (+42777)",
+        "location": "Telegram Cloud",
+        "country": "Unknown",
+        "ip_masked": "",
+        "has_code": true,
+        "risk": "normal"
+      },
       {
         "id": "ev_12766",
         "type": "otp_request",
@@ -302,7 +321,7 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-07T14:06:49Z"
+        "last_active": "2026-12-07T19:30:17Z"
       },
       {
         "hash_id": "2ab31626ef",
@@ -322,20 +341,6 @@
         "last_active": "2026-12-07T17:39:29Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_89477677d3b9",
-        "country": "BD",
-        "country_code": "BD",
-        "city": "",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "103.91.x.x",
-        "attempts": 1,
-        "hits_10m": 0,
-        "first_seen": "2026-12-07T16:32:19Z",
-        "last_seen": "2026-12-07T16:32:19Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
