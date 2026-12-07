@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-07T00:45:37Z",
+  "updated_at": "2026-12-07T00:49:11Z",
   "codes": [
     {
       "id": "tg_12715",
@@ -17,7 +17,7 @@
     "status": "watch",
     "attempts_15m": 1,
     "attempts_1h": 1,
-    "attempts_24h": 4,
+    "attempts_24h": 3,
     "failed_24h": 0,
     "new_logins_24h": 0,
     "active_device_count": 11,
@@ -116,17 +116,6 @@
         "id": "ev_12657",
         "type": "otp_request",
         "received_at": "2026-12-06T11:14:00Z",
-        "device": "Telegram Service (+42777)",
-        "location": "Telegram Cloud",
-        "country": "Unknown",
-        "ip_masked": "",
-        "has_code": true,
-        "risk": "normal"
-      },
-      {
-        "id": "ev_12627",
-        "type": "otp_request",
-        "received_at": "2026-12-06T00:49:11Z",
         "device": "Telegram Service (+42777)",
         "location": "Telegram Cloud",
         "country": "Unknown",
@@ -287,7 +276,7 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-07T00:43:47Z"
+        "last_active": "2026-12-07T00:46:10Z"
       },
       {
         "hash_id": "2ab31626ef",
@@ -324,20 +313,6 @@
         "last_active": "2026-12-07T00:25:10Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_1c84b25f6ebd",
-        "country": "United States",
-        "country_code": "US",
-        "city": "San Jose",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "108.177.x.x",
-        "attempts": 2,
-        "hits_10m": 2,
-        "first_seen": "2026-12-07T00:44:04Z",
-        "last_seen": "2026-12-07T00:44:12Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
