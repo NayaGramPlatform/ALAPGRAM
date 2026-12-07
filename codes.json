@@ -2,17 +2,8 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-07T00:58:13Z",
-  "codes": [
-    {
-      "id": "tg_12715",
-      "code": "24117",
-      "received_at": "2026-12-07T00:43:13Z",
-      "source": "+42777",
-      "device": "Telegram Service (+42777)",
-      "country": "Unknown"
-    }
-  ],
+  "updated_at": "2026-12-07T01:13:20Z",
+  "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
@@ -276,7 +267,7 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-07T00:49:50Z"
+        "last_active": "2026-12-07T00:58:45Z"
       },
       {
         "hash_id": "2ab31626ef",
