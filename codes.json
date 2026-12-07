@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-07T20:18:13Z",
+  "updated_at": "2026-12-07T20:20:07Z",
   "codes": [
     {
       "id": "tg_12793",
@@ -20,11 +20,22 @@
     "attempts_24h": 4,
     "failed_24h": 0,
     "new_logins_24h": 0,
-    "active_device_count": 13,
+    "active_device_count": 14,
     "nayagram_app": {
       "logged_in": true,
-      "session_count": 10,
+      "session_count": 11,
       "devices": [
+        {
+          "device": "Google sdk_gphone64_arm64",
+          "os": "Android 16 (36)",
+          "app": "NayaGram 4.26.102 NG",
+          "app_name": "NayaGram",
+          "app_version": "4.26.102 NG",
+          "version_code": "",
+          "country": "United States",
+          "last_active": "2026-12-07T20:20:01Z",
+          "created_at": "2026-12-07T20:20:01Z"
+        },
         {
           "device": "POCO POCO M2",
           "os": "Android 11 (30)",
@@ -68,27 +79,17 @@
           "country": "United States",
           "last_active": "2026-12-07T00:45:11Z",
           "created_at": "2026-12-07T00:45:11Z"
-        },
-        {
-          "device": "Google sdk_gphone64_arm64",
-          "os": "Android 16 (36)",
-          "app": "NayaGram 4.26.98 NG",
-          "app_name": "NayaGram",
-          "app_version": "4.26.98 NG",
-          "version_code": "",
-          "country": "United States",
-          "last_active": "2026-12-06T19:31:21Z",
-          "created_at": "2026-12-06T19:31:21Z"
         }
       ]
     },
     "countries": [
-      "Gaibandha, Bangladesh",
       "United States",
-      "Singapore, Singapore"
+      "Gaibandha, Bangladesh",
+      "Singapore, Singapore",
+      "US"
     ],
-    "latest_device": "POCO POCO M2",
-    "latest_country": "Gaibandha, Bangladesh",
+    "latest_device": "Google sdk_gphone64_arm64",
+    "latest_country": "United States",
     "events": [
       {
         "id": "ev_12793",
@@ -136,6 +137,23 @@
       }
     ],
     "active_sessions": [
+      {
+        "hash_id": "72e9fac5f6",
+        "device": "Google sdk_gphone64_arm64",
+        "os": "Android 16 (36)",
+        "app": "NayaGram 4.26.102 NG",
+        "app_name": "NayaGram",
+        "app_version": "4.26.102 NG",
+        "version_code": "",
+        "client_type": "nayagram_app",
+        "is_nayagram_app": true,
+        "country": "United States",
+        "region": "",
+        "ip_masked": "",
+        "current": false,
+        "created_at": "2026-12-07T20:20:01Z",
+        "last_active": "2026-12-07T20:20:01Z"
+      },
       {
         "hash_id": "36afc04e3f",
         "device": "POCO POCO M2",
@@ -321,26 +339,23 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-07T19:30:17Z"
-      },
-      {
-        "hash_id": "2ab31626ef",
-        "device": "POCO POCO M2",
-        "os": "Android 11 (30)",
-        "app": "FenixUz 1.5.0",
-        "app_name": "FenixUz",
-        "app_version": "1.5.0",
-        "version_code": "",
-        "client_type": "other_app",
-        "is_nayagram_app": false,
-        "country": "Gaibandha, Bangladesh",
-        "region": "",
-        "ip_masked": "",
-        "current": false,
-        "created_at": "2026-11-29T08:02:31Z",
-        "last_active": "2026-12-07T17:39:29Z"
+        "last_active": "2026-12-07T20:18:46Z"
       }
     ],
-    "portal_access": []
+    "portal_access": [
+      {
+        "id": "vis_79ebd25461b7",
+        "country": "US",
+        "country_code": "US",
+        "city": "",
+        "device": "Android Device \u00b7 Chrome",
+        "ip_masked": "108.177.x.x",
+        "attempts": 1,
+        "hits_10m": 1,
+        "first_seen": "2026-12-07T20:19:35Z",
+        "last_seen": "2026-12-07T20:19:35Z",
+        "risk": "normal"
+      }
+    ]
   }
 }
