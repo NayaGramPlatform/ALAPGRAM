@@ -2,13 +2,13 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-07T22:47:17Z",
+  "updated_at": "2026-12-08T00:43:20Z",
   "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
     "attempts_1h": 0,
-    "attempts_24h": 4,
+    "attempts_24h": 3,
     "failed_24h": 0,
     "new_logins_24h": 0,
     "active_device_count": 14,
@@ -19,12 +19,12 @@
         {
           "device": "POCO POCO M2",
           "os": "Android 11 (30)",
-          "app": "NayaGram 4.26.101 NG",
+          "app": "NayaGram 4.26.102 NG",
           "app_name": "NayaGram",
-          "app_version": "4.26.101 NG",
+          "app_version": "4.26.102 NG",
           "version_code": "",
           "country": "Gaibandha, Bangladesh",
-          "last_active": "2026-12-07T22:47:12Z",
+          "last_active": "2026-12-08T00:22:11Z",
           "created_at": "2026-11-29T08:57:08Z"
         },
         {
@@ -113,17 +113,6 @@
         "ip_masked": "",
         "has_code": true,
         "risk": "normal"
-      },
-      {
-        "id": "ev_12715",
-        "type": "otp_request",
-        "received_at": "2026-12-07T00:43:13Z",
-        "device": "Telegram Service (+42777)",
-        "location": "Telegram Cloud",
-        "country": "Unknown",
-        "ip_masked": "",
-        "has_code": true,
-        "risk": "normal"
       }
     ],
     "active_sessions": [
@@ -131,9 +120,9 @@
         "hash_id": "36afc04e3f",
         "device": "POCO POCO M2",
         "os": "Android 11 (30)",
-        "app": "NayaGram 4.26.101 NG",
+        "app": "NayaGram 4.26.102 NG",
         "app_name": "NayaGram",
-        "app_version": "4.26.101 NG",
+        "app_version": "4.26.102 NG",
         "version_code": "",
         "client_type": "nayagram_app",
         "is_nayagram_app": true,
@@ -142,7 +131,7 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-11-29T08:57:08Z",
-        "last_active": "2026-12-07T22:47:12Z"
+        "last_active": "2026-12-08T00:22:11Z"
       },
       {
         "hash_id": "72e9fac5f6",
@@ -329,7 +318,7 @@
         "ip_masked": "",
         "current": true,
         "created_at": "2026-11-24T12:42:41Z",
-        "last_active": "2026-12-07T20:48:58Z"
+        "last_active": "2026-12-07T22:47:50Z"
       }
     ],
     "portal_access": []
