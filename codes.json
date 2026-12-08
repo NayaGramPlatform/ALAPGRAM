@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-08T05:10:25Z",
+  "updated_at": "2026-12-08T05:23:40Z",
   "codes": [
     {
       "id": "tg_12817",
@@ -15,7 +15,7 @@
   ],
   "security": {
     "status": "watch",
-    "attempts_15m": 1,
+    "attempts_15m": 0,
     "attempts_1h": 1,
     "attempts_24h": 4,
     "failed_24h": 0,
