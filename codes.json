@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-08T12:35:49Z",
+  "updated_at": "2026-12-08T12:47:48Z",
   "codes": [
     {
       "id": "tg_12839",
@@ -26,6 +26,17 @@
       "session_count": 13,
       "devices": [
         {
+          "device": "POCO POCO M2",
+          "os": "Android 11 (30)",
+          "app": "NayaGram 4.26.104 NG",
+          "app_name": "NayaGram",
+          "app_version": "4.26.104 NG",
+          "version_code": "",
+          "country": "Gaibandha, Bangladesh",
+          "last_active": "2026-12-08T12:47:40Z",
+          "created_at": "2026-11-29T08:57:08Z"
+        },
+        {
           "device": "Google sdk_gphone64_arm64",
           "os": "Android 16 (36)",
           "app": "NayaGram 4.26.104 NG",
@@ -35,17 +46,6 @@
           "country": "United States",
           "last_active": "2026-12-08T12:35:20Z",
           "created_at": "2026-12-08T12:35:20Z"
-        },
-        {
-          "device": "POCO POCO M2",
-          "os": "Android 11 (30)",
-          "app": "NayaGram 4.26.104 NG",
-          "app_name": "NayaGram",
-          "app_version": "4.26.104 NG",
-          "version_code": "",
-          "country": "Gaibandha, Bangladesh",
-          "last_active": "2026-12-08T11:51:49Z",
-          "created_at": "2026-11-29T08:57:08Z"
         },
         {
           "device": "Google sdk_gphone64_arm64",
@@ -83,12 +83,12 @@
       ]
     },
     "countries": [
-      "United States",
       "Gaibandha, Bangladesh",
+      "United States",
       "Singapore, Singapore"
     ],
-    "latest_device": "Google sdk_gphone64_arm64",
-    "latest_country": "United States",
+    "latest_device": "POCO POCO M2",
+    "latest_country": "Gaibandha, Bangladesh",
     "events": [
       {
         "id": "ev_12839",
@@ -137,6 +137,23 @@
     ],
     "active_sessions": [
       {
+        "hash_id": "36afc04e3f",
+        "device": "POCO POCO M2",
+        "os": "Android 11 (30)",
+        "app": "NayaGram 4.26.104 NG",
+        "app_name": "NayaGram",
+        "app_version": "4.26.104 NG",
+        "version_code": "",
+        "client_type": "nayagram_app",
+        "is_nayagram_app": true,
+        "country": "Gaibandha, Bangladesh",
+        "region": "",
+        "ip_masked": "",
+        "current": false,
+        "created_at": "2026-11-29T08:57:08Z",
+        "last_active": "2026-12-08T12:47:40Z"
+      },
+      {
         "hash_id": "b7149c4ebe",
         "device": "Google sdk_gphone64_arm64",
         "os": "Android 16 (36)",
@@ -152,23 +169,6 @@
         "current": false,
         "created_at": "2026-12-08T12:35:20Z",
         "last_active": "2026-12-08T12:35:20Z"
-      },
-      {
-        "hash_id": "36afc04e3f",
-        "device": "POCO POCO M2",
-        "os": "Android 11 (30)",
-        "app": "NayaGram 4.26.104 NG",
-        "app_name": "NayaGram",
-        "app_version": "4.26.104 NG",
-        "version_code": "",
-        "client_type": "nayagram_app",
-        "is_nayagram_app": true,
-        "country": "Gaibandha, Bangladesh",
-        "region": "",
-        "ip_masked": "",
-        "current": false,
-        "created_at": "2026-11-29T08:57:08Z",
-        "last_active": "2026-12-08T11:51:49Z"
       },
       {
         "hash_id": "a598959620",
@@ -341,20 +341,6 @@
         "last_active": "2026-12-04T07:33:19Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_1c84b25f6ebd",
-        "country": "United States",
-        "country_code": "US",
-        "city": "San Jose",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "108.177.x.x",
-        "attempts": 1,
-        "hits_10m": 1,
-        "first_seen": "2026-12-08T12:34:37Z",
-        "last_seen": "2026-12-08T12:34:37Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
