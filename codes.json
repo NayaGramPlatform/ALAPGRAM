@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-08T20:16:13Z",
+  "updated_at": "2026-12-08T20:18:18Z",
   "codes": [
     {
       "id": "tg_12872",
@@ -17,7 +17,7 @@
     "status": "watch",
     "attempts_15m": 1,
     "attempts_1h": 1,
-    "attempts_24h": 4,
+    "attempts_24h": 3,
     "failed_24h": 0,
     "new_logins_24h": 0,
     "active_device_count": 17,
@@ -116,17 +116,6 @@
         "id": "ev_12817",
         "type": "otp_request",
         "received_at": "2026-12-08T05:08:31Z",
-        "device": "Telegram Service (+42777)",
-        "location": "Telegram Cloud",
-        "country": "Unknown",
-        "ip_masked": "",
-        "has_code": true,
-        "risk": "normal"
-      },
-      {
-        "id": "ev_12793",
-        "type": "otp_request",
-        "received_at": "2026-12-07T20:18:13Z",
         "device": "Telegram Service (+42777)",
         "location": "Telegram Cloud",
         "country": "Unknown",
@@ -341,20 +330,6 @@
         "last_active": "2026-12-05T05:03:33Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_1c84b25f6ebd",
-        "country": "United States",
-        "country_code": "US",
-        "city": "San Jose",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "108.177.x.x",
-        "attempts": 3,
-        "hits_10m": 3,
-        "first_seen": "2026-12-08T20:15:23Z",
-        "last_seen": "2026-12-08T20:15:56Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
