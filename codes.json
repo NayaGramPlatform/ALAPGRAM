@@ -2,13 +2,13 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-08T05:38:39Z",
+  "updated_at": "2026-12-08T06:08:04Z",
   "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
     "attempts_1h": 1,
-    "attempts_24h": 4,
+    "attempts_24h": 3,
     "failed_24h": 0,
     "new_logins_24h": 0,
     "active_device_count": 15,
@@ -76,8 +76,7 @@
     "countries": [
       "United States",
       "Gaibandha, Bangladesh",
-      "Singapore, Singapore",
-      "US"
+      "Singapore, Singapore"
     ],
     "latest_device": "Google sdk_gphone64_arm64",
     "latest_country": "United States",
@@ -108,17 +107,6 @@
         "id": "ev_12766",
         "type": "otp_request",
         "received_at": "2026-12-07T13:36:07Z",
-        "device": "Telegram Service (+42777)",
-        "location": "Telegram Cloud",
-        "country": "Unknown",
-        "ip_masked": "",
-        "has_code": true,
-        "risk": "normal"
-      },
-      {
-        "id": "ev_12731",
-        "type": "otp_request",
-        "received_at": "2026-12-07T06:07:55Z",
         "device": "Telegram Service (+42777)",
         "location": "Telegram Cloud",
         "country": "Unknown",
@@ -333,20 +321,6 @@
         "last_active": "2026-12-03T03:51:46Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_79ebd25461b7",
-        "country": "US",
-        "country_code": "US",
-        "city": "",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "108.177.x.x",
-        "attempts": 1,
-        "hits_10m": 0,
-        "first_seen": "2026-12-08T05:27:14Z",
-        "last_seen": "2026-12-08T05:27:14Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
