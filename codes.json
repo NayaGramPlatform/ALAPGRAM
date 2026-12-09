@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-09T06:44:56Z",
+  "updated_at": "2026-12-09T06:57:40Z",
   "codes": [
     {
       "id": "tg_12898",
@@ -15,7 +15,7 @@
   ],
   "security": {
     "status": "watch",
-    "attempts_15m": 1,
+    "attempts_15m": 0,
     "attempts_1h": 1,
     "attempts_24h": 3,
     "failed_24h": 0,
@@ -330,20 +330,6 @@
         "last_active": "2026-12-06T00:51:17Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_1c84b25f6ebd",
-        "country": "United States",
-        "country_code": "US",
-        "city": "San Jose",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "108.177.x.x",
-        "attempts": 2,
-        "hits_10m": 2,
-        "first_seen": "2026-12-09T06:43:37Z",
-        "last_seen": "2026-12-09T06:44:04Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
