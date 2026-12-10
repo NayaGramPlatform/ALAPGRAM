@@ -2,13 +2,13 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-10T15:28:22Z",
+  "updated_at": "2026-12-10T17:09:57Z",
   "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
-    "attempts_1h": 1,
-    "attempts_24h": 6,
+    "attempts_1h": 0,
+    "attempts_24h": 5,
     "failed_24h": 0,
     "new_logins_24h": 0,
     "active_device_count": 24,
@@ -24,7 +24,7 @@
           "app_version": "4.26.115 NG",
           "version_code": "",
           "country": "Gaibandha, Bangladesh",
-          "last_active": "2026-12-10T15:27:58Z",
+          "last_active": "2026-12-10T16:14:00Z",
           "created_at": "2026-11-29T08:57:08Z"
         },
         {
@@ -76,8 +76,7 @@
     "countries": [
       "Gaibandha, Bangladesh",
       "United States",
-      "Singapore, Singapore",
-      "Taiwan"
+      "Singapore, Singapore"
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
@@ -136,17 +135,6 @@
         "ip_masked": "",
         "has_code": true,
         "risk": "normal"
-      },
-      {
-        "id": "ev_12929",
-        "type": "otp_request",
-        "received_at": "2026-12-09T17:09:53Z",
-        "device": "Telegram Service (+42777)",
-        "location": "Telegram Cloud",
-        "country": "Unknown",
-        "ip_masked": "",
-        "has_code": true,
-        "risk": "normal"
       }
     ],
     "active_sessions": [
@@ -165,7 +153,7 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-11-29T08:57:08Z",
-        "last_active": "2026-12-10T15:27:58Z"
+        "last_active": "2026-12-10T16:14:00Z"
       },
       {
         "hash_id": "96a474276b",
@@ -355,20 +343,6 @@
         "last_active": "2026-12-07T20:20:01Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_cf4b69c29cd0",
-        "country": "Taiwan",
-        "country_code": "TW",
-        "city": "Taipei",
-        "device": "Android Device \u00b7 Firefox",
-        "ip_masked": "152.175.x.x",
-        "attempts": 4,
-        "hits_10m": 0,
-        "first_seen": "2026-12-10T15:11:23Z",
-        "last_seen": "2026-12-10T15:12:37Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
