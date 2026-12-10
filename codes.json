@@ -2,17 +2,8 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-10T11:17:57Z",
-  "codes": [
-    {
-      "id": "tg_12987",
-      "code": "36645",
-      "received_at": "2026-12-10T11:02:50Z",
-      "source": "+42777",
-      "device": "Telegram Service (+42777)",
-      "country": "Unknown"
-    }
-  ],
+  "updated_at": "2026-12-10T11:32:50Z",
+  "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
@@ -352,6 +343,20 @@
         "last_active": "2026-12-07T13:39:15Z"
       }
     ],
-    "portal_access": []
+    "portal_access": [
+      {
+        "id": "vis_1c84b25f6ebd",
+        "country": "United States",
+        "country_code": "US",
+        "city": "San Jose",
+        "device": "Android Device \u00b7 Chrome",
+        "ip_masked": "108.177.x.x",
+        "attempts": 1,
+        "hits_10m": 0,
+        "first_seen": "2026-12-10T11:21:41Z",
+        "last_seen": "2026-12-10T11:21:41Z",
+        "risk": "normal"
+      }
+    ]
   }
 }
