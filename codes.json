@@ -2,13 +2,13 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-11T11:02:54Z",
+  "updated_at": "2026-12-11T14:29:15Z",
   "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
     "attempts_1h": 0,
-    "attempts_24h": 2,
+    "attempts_24h": 1,
     "failed_24h": 0,
     "new_logins_24h": 0,
     "active_device_count": 25,
@@ -24,7 +24,7 @@
           "app_version": "4.26.116 NG",
           "version_code": "",
           "country": "Gaibandha, Bangladesh",
-          "last_active": "2026-12-11T10:16:07Z",
+          "last_active": "2026-12-11T14:26:25Z",
           "created_at": "2026-11-29T08:57:08Z"
         },
         {
@@ -91,17 +91,6 @@
         "ip_masked": "",
         "has_code": true,
         "risk": "normal"
-      },
-      {
-        "id": "ev_12996",
-        "type": "otp_request",
-        "received_at": "2026-12-10T14:29:08Z",
-        "device": "Telegram Service (+42777)",
-        "location": "Telegram Cloud",
-        "country": "Unknown",
-        "ip_masked": "",
-        "has_code": true,
-        "risk": "normal"
       }
     ],
     "active_sessions": [
@@ -120,7 +109,7 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-11-29T08:57:08Z",
-        "last_active": "2026-12-11T10:16:07Z"
+        "last_active": "2026-12-11T14:26:25Z"
       },
       {
         "hash_id": "b673c90350",
