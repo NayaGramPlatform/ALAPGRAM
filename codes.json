@@ -2,17 +2,8 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-20T05:43:15Z",
-  "codes": [
-    {
-      "id": "tg_13650",
-      "code": "46501",
-      "received_at": "2026-12-20T05:28:11Z",
-      "source": "+42777",
-      "device": "Telegram Service (+42777)",
-      "country": "Unknown"
-    }
-  ],
+  "updated_at": "2026-12-20T05:58:12Z",
+  "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
@@ -86,8 +77,7 @@
       "Gaibandha, Bangladesh",
       "Santa Clara, United States",
       "United States",
-      "Singapore, Singapore",
-      "BD"
+      "Singapore, Singapore"
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
@@ -310,20 +300,6 @@
         "last_active": "2026-12-08T12:35:20Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_89477677d3b9",
-        "country": "BD",
-        "country_code": "BD",
-        "city": "",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "103.91.x.x",
-        "attempts": 1,
-        "hits_10m": 0,
-        "first_seen": "2026-12-20T05:28:56Z",
-        "last_seen": "2026-12-20T05:28:59Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
