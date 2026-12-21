@@ -2,13 +2,13 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-20T05:58:12Z",
+  "updated_at": "2026-12-21T05:28:19Z",
   "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
-    "attempts_1h": 1,
-    "attempts_24h": 1,
+    "attempts_1h": 0,
+    "attempts_24h": 0,
     "failed_24h": 0,
     "new_logins_24h": 0,
     "active_device_count": 26,
@@ -24,7 +24,7 @@
           "app_version": "4.26.117 NG",
           "version_code": "",
           "country": "Gaibandha, Bangladesh",
-          "last_active": "2026-12-20T05:12:53Z",
+          "last_active": "2026-12-21T04:40:48Z",
           "created_at": "2026-11-29T08:57:08Z"
         },
         {
@@ -81,19 +81,7 @@
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
-    "events": [
-      {
-        "id": "ev_13650",
-        "type": "otp_request",
-        "received_at": "2026-12-20T05:28:11Z",
-        "device": "Telegram Service (+42777)",
-        "location": "Telegram Cloud",
-        "country": "Unknown",
-        "ip_masked": "",
-        "has_code": true,
-        "risk": "normal"
-      }
-    ],
+    "events": [],
     "active_sessions": [
       {
         "hash_id": "36afc04e3f",
@@ -110,7 +98,7 @@
         "ip_masked": "",
         "current": false,
         "created_at": "2026-11-29T08:57:08Z",
-        "last_active": "2026-12-20T05:12:53Z"
+        "last_active": "2026-12-21T04:40:48Z"
       },
       {
         "hash_id": "810d2afa7e",
