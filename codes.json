@@ -2,17 +2,8 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-31T06:25:57Z",
-  "codes": [
-    {
-      "id": "tg_14462",
-      "code": "403670",
-      "received_at": "2026-12-31T06:05:20Z",
-      "source": "+42777",
-      "device": "Telegram Service (+42777)",
-      "country": "Unknown"
-    }
-  ],
+  "updated_at": "2026-12-31T06:35:21Z",
+  "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
@@ -87,8 +78,7 @@
       "Sunnyvale, United States",
       "Santa Clara, United States",
       "United States",
-      "Singapore, Singapore",
-      "US"
+      "Singapore, Singapore"
     ],
     "latest_device": "POCO POCO M2",
     "latest_country": "Gaibandha, Bangladesh",
@@ -311,20 +301,6 @@
         "last_active": "2026-12-08T20:16:06Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_79ebd25461b7",
-        "country": "US",
-        "country_code": "US",
-        "city": "",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "108.177.x.x",
-        "attempts": 1,
-        "hits_10m": 1,
-        "first_seen": "2026-12-31T06:22:35Z",
-        "last_seen": "2026-12-31T06:22:35Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
