@@ -2,7 +2,7 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-31T06:06:45Z",
+  "updated_at": "2026-12-31T06:20:26Z",
   "codes": [
     {
       "id": "tg_14462",
@@ -15,7 +15,7 @@
   ],
   "security": {
     "status": "watch",
-    "attempts_15m": 1,
+    "attempts_15m": 0,
     "attempts_1h": 1,
     "attempts_24h": 1,
     "failed_24h": 0,
@@ -87,8 +87,7 @@
       "Gaibandha, Bangladesh",
       "Santa Clara, United States",
       "United States",
-      "Singapore, Singapore",
-      "US"
+      "Singapore, Singapore"
     ],
     "latest_device": "Google sdk_gphone64_arm64",
     "latest_country": "Sunnyvale, United States",
@@ -311,20 +310,6 @@
         "last_active": "2026-12-08T20:16:06Z"
       }
     ],
-    "portal_access": [
-      {
-        "id": "vis_79ebd25461b7",
-        "country": "US",
-        "country_code": "US",
-        "city": "",
-        "device": "Android Device \u00b7 Chrome",
-        "ip_masked": "108.177.x.x",
-        "attempts": 1,
-        "hits_10m": 1,
-        "first_seen": "2026-12-31T06:06:12Z",
-        "last_seen": "2026-12-31T06:06:12Z",
-        "risk": "normal"
-      }
-    ]
+    "portal_access": []
   }
 }
