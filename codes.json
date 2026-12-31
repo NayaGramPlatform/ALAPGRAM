@@ -2,17 +2,8 @@
   "account": "NayaGram Test Account",
   "source": "+42777",
   "ttl_minutes": 30,
-  "updated_at": "2026-12-31T00:49:30Z",
-  "codes": [
-    {
-      "id": "tg_14445",
-      "code": "378989",
-      "received_at": "2026-12-31T00:34:22Z",
-      "source": "+42777",
-      "device": "Telegram Service (+42777)",
-      "country": "Unknown"
-    }
-  ],
+  "updated_at": "2026-12-31T01:04:28Z",
+  "codes": [],
   "security": {
     "status": "watch",
     "attempts_15m": 0,
